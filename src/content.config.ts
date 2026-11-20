@@ -44,4 +44,17 @@ const hobbies = defineCollection({
   }),
 })
 
-export const collections = { spec, hobbies }
+// Dated grgaGrow bench log entries, one file per entry.
+const benchlog = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/benchlog' }),
+  schema: z.object({
+    date: z.coerce.date(),
+    category: z.enum(['work', 'problem', 'fix', 'decision', 'lesson']),
+    title: z.string(),
+    status: z.enum(['done', 'in-progress']).default('done'),
+    // Orders entries that share a date.
+    order: z.number().int().default(0),
+  }),
+})
+
+export const collections = { spec, hobbies, benchlog }

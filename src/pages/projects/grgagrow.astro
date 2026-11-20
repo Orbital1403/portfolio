@@ -1,5 +1,6 @@
 ---
 import { Code } from 'astro:components'
+import BenchLog from '~/components/BenchLog.astro'
 import BenchResults from '~/components/BenchResults.astro'
 import LayoutDefault from '~/layouts/LayoutDefault.astro'
 import ProjectOverview from '~/components/ProjectOverview.astro'
@@ -433,9 +434,9 @@ const hardwareGallery = [
         probe returned valid Modbus responses on the bench. The intended garden installation uses two wired probes, but
         the second probe and the full Wi-Fi-to-cloud path have not been verified.
       </p>
-      <dl class="hardware-progress" aria-label="Hardware progress as of 18 November 2026">
-        <div><dt>Bench result</dt><dd>One TH probe responding</dd></div>
-        <div><dt>Next milestone</dt><dd>Periodic physical readings</dd></div>
+      <dl class="hardware-progress" aria-label="Hardware progress as of 20 November 2026">
+        <div><dt>Bench result</dt><dd>Two probes on separate addresses</dd></div>
+        <div><dt>Next milestone</dt><dd>Both probes read in soil</dd></div>
         <div><dt>Field status</dt><dd>Not yet installed</dd></div>
       </dl>
       <h3 id="lawn-bench">First connections on the bench.</h3>
@@ -497,6 +498,7 @@ const hardwareGallery = [
         </figure>
       </div>
       <BenchResults />
+      <BenchLog />
       <p class="note">
         Reference photos below show component types and assembly accessories. Models, dimensions and pictured quantities
         may differ from the ordered parts.
