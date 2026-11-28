@@ -129,6 +129,10 @@ if (!diagram) throw new Error(`Unknown topic icon: ${name}`)
     stroke-linejoin: round;
   }
   .topic-icon-signal {
+    display: none;
+  }
+  :is(summary, a[href], button:enabled) .topic-icon-signal {
+    display: inline;
     fill: currentColor;
     stroke: none;
     transform-box: fill-box;
