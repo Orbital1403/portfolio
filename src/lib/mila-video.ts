@@ -224,7 +224,7 @@ export function initMilaVideo() {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
         return
       const target = event.target as HTMLElement
-      if (target.closest('input:not([type=range]), textarea, select, [contenteditable="true"]'))
+      if (target.closest('input:not([type=range]), textarea, select, [contenteditable="true"], .video-share'))
         return
       if (event.key === ' ' && target === video) {
         event.preventDefault()

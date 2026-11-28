@@ -162,6 +162,7 @@ html.dark .mila-video-return {
   gap: 10px;
   width: min(470px, calc(100% - 24px));
   box-sizing: border-box;
+  container-type: inline-size;
   padding: 5px 10px;
   border: 1px solid #a5cec033;
   border-radius: 9px;
@@ -244,8 +245,10 @@ html.dark .mila-video-return {
   bottom: calc(8px + env(safe-area-inset-bottom));
 }
 .mila-video-stage:has(:focus-visible) .mila-video-controls,
+.mila-video-stage[data-paused='true'] .mila-video-controls,
 .mila-video-stage[data-replay-ready='true'] .mila-video-controls,
-.mila-video-stage[data-controls-visible='true'] .mila-video-controls {
+.mila-video-stage[data-controls-visible='true'] .mila-video-controls,
+.mila-video-controls:has(.media-share[open]) {
   opacity: 1;
   pointer-events: auto;
 }
@@ -258,6 +261,14 @@ html.dark .mila-video-return {
   .mila-video-stage:hover .mila-video-controls {
     opacity: 1;
     pointer-events: auto;
+  }
+}
+@container (max-width: 290px) {
+  .mila-video-remaining {
+    display: none;
+  }
+  .mila-video-timeline {
+    min-width: 24px;
   }
 }
 @media (max-width: 420px) {

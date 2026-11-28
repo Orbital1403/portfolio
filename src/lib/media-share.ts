@@ -130,8 +130,11 @@ function initMediaShare() {
       return
     videoMenus.add(video)
     setMedia(video)
-    const stage = video.closest('.mila-video-stage') ?? video
-    stage.after(host)
+    const controls = video.closest('.mila-video-stage')?.querySelector('.mila-video-controls')
+    if (controls)
+      controls.append(host)
+    else
+      video.after(host)
   })
   openLinkedMedia()
 }
