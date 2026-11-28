@@ -2,6 +2,7 @@
 import { ClientRouter } from 'astro:transitions'
 import { themeConfig } from '~/.config'
 import SiteFooter from '~/components/SiteFooter.astro'
+import MediaShare from '~/components/MediaShare.astro'
 import AnalyticsConsent from '~/components/AnalyticsConsent.astro'
 import SiteNavigation from '~/components/SiteNavigation.astro'
 import SiteTitle from '~/components/SiteTitle.astro'
@@ -155,6 +156,7 @@ const lang = themeConfig.appearance.locale ?? 'en-us'
       collectSections()
       document.addEventListener('astro:page-load', collectSections)
     </script>
+    <MediaShare />
     <script is:inline src="/scripts/gallery.js?v=20261119-album3" defer></script>
   </body>
 </html>

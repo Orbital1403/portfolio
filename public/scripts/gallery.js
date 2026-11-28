@@ -3,13 +3,13 @@
     return
   window.__portfolioGallery = true
   const selector
-    = 'main img[data-index]:not([data-nozoom]), main img[data-group="cover"]:not([data-nozoom])'
+    = 'main img:is([data-index], [data-group="cover"], [data-media-id]):not([data-nozoom])'
   const icon = name =>
     `<svg class="technical-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/icons.svg#${name}"/></svg>`
   const overlay = document.createElement('div')
   overlay.className = 'gg-lightbox'
   overlay.setAttribute('aria-hidden', 'true')
-  overlay.innerHTML = `<div class="gg-lb-stage" role="dialog" aria-modal="true" aria-label="Image gallery"><div class="gg-lb-backdrop" data-close></div><header class="gg-gallery-heading"><div><span class="gg-gallery-label">PROJECT PHOTOGRAPHS</span><p class="gallery-caption" aria-live="polite"></p></div><span class="gg-gallery-count"></span></header><div class="gg-photo-window"><img class="gg-lb-img" alt="" draggable="false"></div><button class="gg-lb-btn gg-lb-prev" aria-label="Previous image">${icon('left')}</button><button class="gg-lb-btn gg-lb-next" aria-label="Next image">${icon('right')}</button><button class="gg-lb-btn gg-lb-close" aria-label="Close image">${icon('close')}</button><div class="gg-gallery-footer"><div class="gg-gallery-thumbnails" role="group" aria-label="Choose a photograph"></div><p class="gg-gallery-hint">← → Browse · Click photo to zoom · Esc to close</p></div></div>`
+  overlay.innerHTML = `<div class="gg-lb-stage" role="dialog" aria-modal="true" aria-label="Image gallery"><div class="gg-lb-backdrop" data-close></div><header class="gg-gallery-heading"><div><span class="gg-gallery-label">PROJECT PHOTOGRAPHS</span><p class="gallery-caption" aria-live="polite"></p></div><span class="gg-gallery-count"></span></header><div class="gg-photo-window"><img class="gg-lb-img" alt="" draggable="false"></div><button class="gg-lb-btn gg-lb-prev" aria-label="Previous image">${icon('left')}</button><button class="gg-lb-btn gg-lb-next" aria-label="Next image">${icon('right')}</button><div class="gg-gallery-actions"><div data-gallery-share></div><button class="gg-lb-btn gg-lb-close" aria-label="Close image">${icon('close')}</button></div><div class="gg-gallery-footer"><div class="gg-gallery-thumbnails" role="group" aria-label="Choose a photograph"></div><p class="gg-gallery-hint">← → Browse · Click photo to zoom · Esc to close</p></div></div>`
   document.body.appendChild(overlay)
   const image = overlay.querySelector('img')
   const previous = overlay.querySelector('.gg-lb-prev')
@@ -71,6 +71,7 @@
     showCaption(item)
     counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`
     previous.hidden = next.hidden = items.length < 2
+    document.dispatchEvent(new CustomEvent('portfolio:gallery-media', { detail: item }))
     ;[...thumbnails.children].forEach((button, n) => {
       button.setAttribute('aria-pressed', String(n === index))
       button.tabIndex = n === index ? 0 : -1
@@ -109,15 +110,18 @@
     const scopeSelector = '[data-gallery-scope]'
     const scope = item.closest(scopeSelector)
     const seen = new Set()
-    items = [...(scope || document).querySelectorAll(selector)].filter((el) => {
-      if (el.closest(scopeSelector) !== scope)
-        return false
-      const src = source(el)
-      if (seen.has(src))
-        return false
-      seen.add(src)
-      return true
-    })
+    const standalone = item.hasAttribute('data-share-standalone')
+    items = standalone
+      ? [item]
+      : [...(scope || document).querySelectorAll(selector)].filter((el) => {
+          if (el.hasAttribute('data-share-standalone') || el.closest(scopeSelector) !== scope)
+            return false
+          const src = source(el)
+          if (seen.has(src))
+            return false
+          seen.add(src)
+          return true
+        })
     index = items.findIndex(el => source(el) === source(item))
     if (index < 0)
       return
@@ -128,7 +132,7 @@
     locked.forEach(([el]) => (el.inert = true))
     overlay.classList.add('open')
     overlay.setAttribute('aria-hidden', 'false')
-    const hideFilmstrip = scope?.hasAttribute('data-gallery-no-filmstrip') ?? false
+    const hideFilmstrip = standalone || (scope?.hasAttribute('data-gallery-no-filmstrip') ?? false)
     overlay.classList.toggle('gg-lightbox-standalone', hideFilmstrip)
     footer.hidden = counter.hidden = hideFilmstrip
     buildThumbnails(hideFilmstrip ? [] : items)
@@ -140,6 +144,7 @@
       return
     overlay.classList.remove('open')
     overlay.setAttribute('aria-hidden', 'true')
+    document.dispatchEvent(new CustomEvent('portfolio:gallery-media', { detail: null }))
     document.body.style.overflow = bodyOverflow
     locked.forEach(([el, was]) => (el.inert = was))
     locked = []
@@ -153,6 +158,7 @@
       el.setAttribute('role', 'button')
       el.setAttribute('aria-label', `Enlarge ${el.alt || 'image'}`)
     })
+    document.dispatchEvent(new Event('portfolio:gallery-ready'))
   }
   document.addEventListener('click', (e) => {
     const item = e.target.closest(selector)
@@ -188,8 +194,8 @@
         thumbnails.children[index].focus({ preventScroll: true })
     }
     if (e.key === 'Tab') {
-      const buttons = [...overlay.querySelectorAll('button')].filter(
-        el => !el.hidden && el.tabIndex >= 0,
+      const buttons = [...overlay.querySelectorAll('button, summary, a[href], input')].filter(
+        el => el.getClientRects().length && el.tabIndex >= 0,
       )
       const first = buttons[0]
       const last = buttons.at(-1)

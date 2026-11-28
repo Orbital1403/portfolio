@@ -2,6 +2,7 @@
 import '~/styles/video-player.css'
 interface Props {
   src: string
+  shareKey: string
   hrSrc?: string
   poster: string
   label: string
@@ -10,7 +11,17 @@ interface Props {
   replayBelow?: boolean
   pauseWhenHidden?: boolean
 }
-const { src, hrSrc, poster, label, portrait = true, preload = 'none', replayBelow = false, pauseWhenHidden = false } = Astro.props
+const {
+  src,
+  shareKey,
+  hrSrc,
+  poster,
+  label,
+  portrait = true,
+  preload = 'none',
+  replayBelow = false,
+  pauseWhenHidden = false,
+} = Astro.props
 ---
 
 <div class:list={['hobby-video', { portrait }]}>
@@ -26,7 +37,15 @@ const { src, hrSrc, poster, label, portrait = true, preload = 'none', replayBelo
             style="--bar-height:28px;--bar-delay:200ms"></i><i style="--bar-height:17px;--bar-delay:300ms"></i></span
         ><strong>Play video</strong>
       </button>
-      <video tabindex="0" controls playsinline preload={preload} poster={poster} aria-label={label}>
+      <video
+        tabindex="0"
+        controls
+        playsinline
+        preload={preload}
+        poster={poster}
+        aria-label={label}
+        data-share-key={shareKey}
+      >
         <source src={src} data-hr-src={hrSrc} type="video/mp4" />
         <a href={src} data-hr-src={hrSrc}>{label}</a>
       </video>
@@ -38,7 +57,13 @@ const { src, hrSrc, poster, label, portrait = true, preload = 'none', replayBelo
           class="mila-control-pause"
           aria-hidden="true"
           hidden>Ⅱ</span
-        >{replayBelow && <span class="mila-control-replay" hidden>Replay video</span>}</button
+        >{
+          replayBelow && (
+            <span class="mila-control-replay" hidden>
+              Replay video
+            </span>
+          )
+        }</button
       >
       <output class="mila-video-time" aria-label="Elapsed time">0:00</output>
       <input

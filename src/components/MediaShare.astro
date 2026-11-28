@@ -1,0 +1,174 @@
+<template id="media-share-template">
+  <details class="media-share" name="portfolio-media-share">
+    <summary class="media-share-trigger" aria-label="Share">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"
+        ></circle>
+        <path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"></path>
+      </svg>
+      <span class="media-share-label">Share</span>
+    </summary>
+    <div class="media-share-panel">
+      <button type="button" data-share-copy>Copy link</button>
+      <a data-share-whatsapp target="_blank" rel="noopener noreferrer" data-astro-reload>WhatsApp</a>
+      <button type="button" data-share-system hidden>More sharing options</button>
+      <input type="url" readonly aria-label="Link to copy" data-share-manual hidden />
+      <p role="status">Link copied</p>
+    </div>
+  </details>
+</template>
+
+<script>
+  import '~/lib/media-share'
+</script>
+
+<style is:global>
+  .video-share {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+  .media-share {
+    position: relative;
+    color: var(--uno-colors-primary);
+    font: 13px/1.4 var(--note-font, monospace);
+    text-shadow: none;
+  }
+  .media-share[open] {
+    z-index: 5;
+  }
+  .media-share-trigger {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: max-content;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    background: var(--uno-colors-background);
+    cursor: pointer;
+    list-style: none;
+  }
+  .media-share-trigger::-webkit-details-marker {
+    display: none;
+  }
+  .media-share-trigger svg {
+    width: 18px;
+    height: 18px;
+  }
+  .media-share-panel {
+    position: absolute;
+    z-index: 2;
+    inset: calc(100% + 6px) 0 auto auto;
+    box-sizing: border-box;
+    width: min(230px, calc(100vw - 28px));
+    padding: 4px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    background: var(--uno-colors-background);
+    box-shadow: 0 8px 20px #0003;
+  }
+  .media-share-panel > :is(a, button) {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    width: 100%;
+    padding: 6px 10px;
+    border-radius: 2px;
+    color: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .media-share-panel > :is(a, button):hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+  .media-share-panel input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 6px;
+    border: 1px solid currentColor;
+  }
+  .media-share-panel [role='status']:not(:empty) {
+    padding: 6px 10px;
+  }
+  .media-share :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  .media-share[hidden],
+  .media-share [hidden] {
+    display: none;
+  }
+  .gg-gallery-actions {
+    position: absolute;
+    z-index: 5;
+    top: max(24px, env(safe-area-inset-top));
+    right: max(24px, env(safe-area-inset-right));
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .gg-lightbox .gg-gallery-actions .gg-lb-close {
+    position: static;
+  }
+  .gg-gallery-actions .media-share {
+    color: #e7ecf3;
+    --uno-colors-background: #2c3b46;
+  }
+  .gg-gallery-actions .media-share-trigger {
+    justify-content: center;
+    box-sizing: border-box;
+    width: 44px;
+    padding: 0;
+    border-color: #607581;
+  }
+  .gg-gallery-actions .media-share-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .gg-gallery-actions .media-share-panel {
+    right: -52px;
+  }
+  .gg-lightbox:has(.gg-gallery-actions .media-share:not([hidden])) .gg-gallery-heading {
+    right: 146px;
+  }
+  body:has(#lawn-hardware) .gg-lightbox:has(.gg-gallery-actions .media-share:not([hidden])) .gg-gallery-heading {
+    right: auto;
+    margin-right: 108px;
+  }
+  @media (max-width: 600px) {
+    .gg-gallery-actions {
+      top: max(18px, env(safe-area-inset-top));
+      right: max(14px, env(safe-area-inset-right));
+    }
+    .gg-lightbox:has(.gg-gallery-actions .media-share:not([hidden])) .gg-gallery-heading {
+      right: 124px;
+    }
+  }
+  @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+    body:has(#lawn-bench, #hardware--foundation) .gg-gallery-actions {
+      top: calc(4px + env(safe-area-inset-top));
+      right: calc(8px + env(safe-area-inset-right));
+    }
+    body:has(#lawn-bench, #hardware--foundation)
+      .gg-lightbox:has(.gg-gallery-actions .media-share:not([hidden]))
+      .gg-gallery-heading {
+      right: auto;
+      margin-right: 54px;
+    }
+  }
+</style>
