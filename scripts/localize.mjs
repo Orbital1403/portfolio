@@ -68,6 +68,11 @@ export async function localizeBuild(directory) {
   }
   const hrLink = value => {
     if (!value.startsWith('/') && !value.startsWith(origin)) return value
+    const garden = new URL(decode(value), origin)
+    if (garden.origin === origin && garden.pathname === '/demos/my-garden/' && garden.searchParams.has('public')) {
+      garden.searchParams.set('lang', 'hr')
+      return (value.startsWith(origin) ? origin : '') + garden.pathname + garden.search.replaceAll('&', '&amp;') + garden.hash
+    }
     const url = localUrl(value)
     if (!url) return value
     return (value.startsWith(origin) ? origin : '') + '/hr' + url.pathname + url.search + url.hash
