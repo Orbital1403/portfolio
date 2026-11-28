@@ -43,10 +43,11 @@ import ProjectOverview from '~/components/ProjectOverview.astro'
       },
     ]}
   />
-  <section class="laundry-storyboard" aria-label="The idea in two scenes">
+  <section class="laundry-storyboard" aria-label="The idea in two scenes" data-gallery-scope>
     <figure>
       <img
         src="/images/projects/praonica/laundry-before-dog.webp"
+        data-index="0"
         srcset="/images/projects/praonica/laundry-before-dog-800.webp 800w, /images/projects/praonica/laundry-before-dog.webp 1536w"
         sizes="(max-width: 640px) 90vw, 45vw"
         width="1536"
@@ -63,6 +64,7 @@ import ProjectOverview from '~/components/ProjectOverview.astro'
     <figure>
       <img
         src="/images/projects/praonica/laundry-check-phone-dog.webp"
+        data-index="1"
         srcset="/images/projects/praonica/laundry-check-phone-dog-800.webp 800w, /images/projects/praonica/laundry-check-phone-dog.webp 1536w"
         sizes="(max-width: 640px) 90vw, 45vw"
         width="1536"

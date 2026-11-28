@@ -228,6 +228,7 @@ import LayoutDefault from '~/layouts/LayoutDefault.astro'
         A short recording of my listening setup.
       </p><HobbyVideo
         portrait={false}
+        shareKey="system-in-use"
         src="/videos/hifi/system-test.mp4"
         poster="/images/hobbies/hifi/video-poster.jpg"
         label="The system in use"
@@ -235,12 +236,14 @@ import LayoutDefault from '~/layouts/LayoutDefault.astro'
       <p>Two longer recordings from listening sessions at home.</p><div class="listening-videos">
         <figure>
           <HobbyVideo
+            shareKey="listening-1"
             src="/videos/hifi/listening-1.mp4"
             poster="/images/hobbies/hifi/listening-1-poster.jpg"
             label="Listening session 1"
           /><figcaption>Listening session 1</figcaption>
         </figure><figure>
           <HobbyVideo
+            shareKey="listening-2"
             src="/videos/hifi/listening-2.mp4"
             poster="/images/hobbies/hifi/listening-2-poster.jpg"
             label="Listening session 2"
