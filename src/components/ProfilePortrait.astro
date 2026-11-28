@@ -1,11 +1,17 @@
 ---
-interface Props { hero?: boolean }
+interface Props {
+  hero?: boolean
+}
 const { hero = false } = Astro.props
 ---
 
 <img
   class:list={['profile-portrait', { 'portrait-hero': hero }]}
   src="/images/profile/gordan-grgic.webp"
+  srcset={hero
+    ? '/images/profile/gordan-grgic-96.webp 96w, /images/profile/gordan-grgic-192.webp 192w, /images/profile/gordan-grgic.webp 480w'
+    : undefined}
+  sizes={hero ? '(max-width: 700px) 78px, 205px' : undefined}
   alt="Gordan Grgić"
   width="480"
   height="480"
