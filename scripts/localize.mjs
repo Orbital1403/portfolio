@@ -50,6 +50,7 @@ const sourceTagPattern = /^<source\b/i
 const anchorTagPattern = /^<a\b/i
 const imageTagPattern = /^<img\b/i
 const localizedMediaPattern = /\bdata-hr-src=["']([^"']+)/
+const localizedSrcsetPattern = /\bdata-hr-srcset=["']([^"']+)/
 const attributePattern = /([\w:-]+)(\s*=\s*)("[^"]*"|'[^']*')/g
 
 function translate(value, missing) {
@@ -180,6 +181,11 @@ export async function localizeBuild(directory) {
             const localizedSource = token.match(localizedMediaPattern)?.[1]
             if (localizedSource)
               translated = localizedSource
+          }
+          if (name === 'srcset' && (imageTagPattern.test(token) || sourceTagPattern.test(token))) {
+            const localizedSrcset = token.match(localizedSrcsetPattern)?.[1]
+            if (localizedSrcset)
+              translated = localizedSrcset
           }
           if ((name === 'src' || name === 'href') && value === '/demos/praonica/')
             translated = '/demos/praonica/hr/'
