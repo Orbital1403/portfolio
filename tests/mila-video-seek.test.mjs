@@ -101,7 +101,7 @@ test('single click toggles playback, while double click only seeks', async (t) =
   globalThis.IntersectionObserver = class { observe() {} }
   initMilaVideo()
   assert.equal(video.controls, false)
-  assert.equal(controls.hidden, false)
+  assert.equal(controls.hidden, true, 'the custom bar waits for the first playback')
   const dispatch = (name, detail = 1) => {
     const event = { detail, clientX: 600, clientY: 200, preventDefault() {}, stopPropagation() {} }
     for (const handler of listeners.get(name) || []) handler(event)

@@ -144,7 +144,7 @@ export function initMilaVideo() {
       if (target === null)
         return
       video.currentTime = target
-      if (target < video.duration)
+      if (target < video.duration && stage.dataset.started === 'true')
         play.hidden = true
       sync()
     }
@@ -198,7 +198,8 @@ export function initMilaVideo() {
     stage.addEventListener('pointerleave', () => revealControls(600))
     if (mediaControls && timeline) {
       // Native controls are the no-JavaScript and unsupported-browser fallback.
-      mediaControls.hidden = false
+      // The custom bar stays hidden until first playback; the Play overlay is the only control before that.
+      mediaControls.hidden = stage.dataset.started !== 'true'
       video.controls = false
       timeline.addEventListener('pointerdown', () => {
         dragging = true
@@ -326,6 +327,8 @@ export function initMilaVideo() {
       pauseOtherVideos(video, Array.from(document.querySelectorAll<HTMLVideoElement>('.mila-video-stage video')))
       play.hidden = true
       stage.dataset.started = 'true'
+      if (mediaControls)
+        mediaControls.hidden = false
       revealControls()
       update()
     })

@@ -173,3 +173,72 @@ test('the enclosure film leaves the final frame clear and replays from the botto
     }
   }
 })
+
+test('the custom control bar stays hidden until the first playback, then remains available', (t) => {
+  const element = (properties = {}) => Object.assign(new EventTarget(), properties)
+  const controls = element({ hidden: true })
+  const timeline = element({ disabled: true, value: '0', max: '0' })
+  const play = element({ hidden: true })
+  const video = element({
+    controls: true,
+    paused: true,
+    ended: false,
+    currentTime: 0,
+    duration: 31,
+    muted: false,
+    playbackRate: 1,
+    play() {
+      this.paused = false
+      this.dispatchEvent(new Event('play'))
+      return Promise.resolve()
+    },
+    pause() {
+      this.paused = true
+      this.dispatchEvent(new Event('pause'))
+    },
+  })
+  const stage = element({
+    dataset: {},
+    querySelector: selector => ({
+      'video': video,
+      '.mila-video-play': play,
+      '.mila-video-return': element(),
+      '.mila-video-controls': controls,
+      '.mila-video-timeline': timeline,
+    })[selector] ?? null,
+  })
+  const document = element({
+    hidden: false,
+    fullscreenElement: null,
+    querySelectorAll: selector => selector === '.mila-video-stage' ? [stage] : [video],
+  })
+  const window = element({ setTimeout: () => 1, clearTimeout() {} })
+  const IntersectionObserver = class {
+    observe() {}
+    disconnect() {}
+  }
+  for (const [key, value] of Object.entries({ document, window, IntersectionObserver })) {
+    const previous = Object.getOwnPropertyDescriptor(globalThis, key)
+    Object.defineProperty(globalThis, key, { configurable: true, value })
+    t.after(() => {
+      if (previous)
+        Object.defineProperty(globalThis, key, previous)
+      else
+        delete globalThis[key]
+    })
+  }
+  initMilaVideo()
+
+  assert.equal(play.hidden, false, 'the Play overlay is the only control before playback')
+  assert.equal(controls.hidden, true, 'the custom bar is absent before playback, so hover and focus cannot reveal it')
+  assert.equal(video.controls, false)
+  stage.dispatchEvent(new Event('pointerenter'))
+  assert.equal(controls.hidden, true)
+
+  video.play()
+  assert.equal(stage.dataset.started, 'true')
+  assert.equal(controls.hidden, false)
+  assert.equal(play.hidden, true)
+  video.pause()
+  assert.equal(controls.hidden, false, 'pausing after the first start keeps the bar available')
+})
