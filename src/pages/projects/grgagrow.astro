@@ -584,6 +584,24 @@ const hardwareGallery = [
               replayBelow
               pauseWhenHidden
             />
+            <figure id="enclosure-condensation-zones" class="enclosure-zones" data-gallery-scope data-gallery-no-filmstrip>
+              <img
+                src="/images/projects/smart-lawn/build/enclosure-condensation-zones-en.webp"
+                data-hr-src="/images/projects/smart-lawn/build/enclosure-condensation-zones-hr.webp"
+                alt="Condensation risk chart. The SHT31 reading of 5.4 °C and 77.7% humidity is in the yellow caution zone."
+                width="1140"
+                height="996"
+                loading="lazy"
+                decoding="async"
+                data-group="grgagrow-condensation"
+                data-index="0"
+                data-title="SHT31 reading received on 29 November 2026 at 09:26 CET."
+                tabindex="0"
+                role="button"
+                aria-label="Enlarge the condensation risk chart"
+              />
+              <figcaption>SHT31 reading received on 29 November 2026 at 09:26 CET.</figcaption>
+            </figure>
             <a href="/demos/my-garden/?public=grgagrow">See actual readings in Live</a>
           </section>
           <figure>
@@ -1529,6 +1547,15 @@ const hardwareGallery = [
   }
   .enclosure-film p {
     margin: 0 0 12px;
+  }
+  .enclosure-film .enclosure-zones {
+    margin-block: 20px 6px;
+  }
+  .installation-preview .enclosure-zones img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
   }
   .enclosure-film > a {
     display: inline-flex;
