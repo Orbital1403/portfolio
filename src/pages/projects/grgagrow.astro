@@ -335,6 +335,9 @@ const hardwareGallery = [
       <figure id="lawn-site" class="lawn-cover" data-gallery-scope data-gallery-no-filmstrip>
         <img
           src="/images/grgagrow/probe-map-en.webp?v=2"
+          srcset="/images/grgagrow/probe-map-en-480.webp?v=2 480w, /images/grgagrow/probe-map-en-800.webp?v=2 800w, /images/grgagrow/probe-map-en-1200.webp?v=2 1200w, /images/grgagrow/probe-map-en.webp?v=2 1600w"
+          data-hr-srcset="/images/grgagrow/probe-map-hr-480.webp?v=2 480w, /images/grgagrow/probe-map-hr-800.webp?v=2 800w, /images/grgagrow/probe-map-hr-1200.webp?v=2 1200w, /images/grgagrow/probe-map-hr.webp?v=2 1600w"
+          sizes="(max-width: 700px) calc(100vw - 40px), 760px"
           data-hr-src="/images/grgagrow/probe-map-hr.webp?v=2"
           data-src="/images/grgagrow/probe-map-en.webp?v=2"
           alt="My lawn with the approximate positions of soil probes TH 03 and THP 02, and both cable routes"
@@ -584,7 +587,12 @@ const hardwareGallery = [
               replayBelow
               pauseWhenHidden
             />
-            <figure id="enclosure-condensation-zones" class="enclosure-zones" data-gallery-scope data-gallery-no-filmstrip>
+            <figure
+              id="enclosure-condensation-zones"
+              class="enclosure-zones"
+              data-gallery-scope
+              data-gallery-no-filmstrip
+            >
               <img
                 src="/images/projects/smart-lawn/build/enclosure-condensation-zones-en.webp"
                 data-hr-src="/images/projects/smart-lawn/build/enclosure-condensation-zones-hr.webp"
