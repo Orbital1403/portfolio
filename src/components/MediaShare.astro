@@ -259,8 +259,91 @@
     width: 15px;
     height: 15px;
   }
+  /* Gallery menu: one column of circles under Share, labels to their left. */
   .gg-gallery-actions .media-share-panel {
-    right: -52px;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: max-content;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .gg-gallery-actions .media-share-options,
+  .gg-gallery-actions .media-share-more,
+  .gg-gallery-actions .media-share-submenu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+  .gg-gallery-actions .media-share-submenu {
+    position: static;
+    width: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .gg-gallery-actions .media-share-submenu[hidden] {
+    display: none;
+  }
+  .gg-gallery-actions .media-share-panel .media-share-option {
+    position: relative;
+    isolation: isolate;
+    flex-direction: row-reverse;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .gg-gallery-actions .media-share-option .media-share-icon {
+    box-sizing: content-box;
+    width: 15px;
+    height: 15px;
+    padding: 14.5px;
+  }
+  .gg-gallery-actions .media-share-option::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 6px;
+    right: 6px;
+    width: 32px;
+    height: 32px;
+    box-sizing: border-box;
+    border: 1px solid var(--share-border);
+    border-radius: 50%;
+    background: var(--share-bg);
+  }
+  .gg-gallery-actions .media-share-option:hover::after,
+  .gg-gallery-actions .media-share-option[aria-expanded='true']::after {
+    border-color: var(--share-accent);
+    background: #31484d;
+  }
+  .gg-gallery-actions .media-share-option span {
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #24353de6;
+  }
+  .gg-gallery-actions .media-share-status:not(:empty) {
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: #24353de6;
+  }
+  .gg-gallery-actions .media-share-panel input {
+    width: min(280px, calc(100vw - 32px));
+  }
+  .gg-gallery-actions .media-share-panel .media-share-option:hover {
+    border: 0;
+    background: none;
+  }
+  .gg-gallery-actions .media-share :focus-visible {
+    outline-offset: -4px;
   }
   /* Counter, share circle and close button share one row with equal visible gaps:
      the 32 px circle sits 6 px inside its tap target, so the counter stops 14 px before it. */
