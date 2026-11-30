@@ -127,8 +127,9 @@ function openLinkedMedia() {
     .find(element => element.dataset.mediaId === id)
   if (!media || openedMedia.has(media))
     return
-  // The deferred gallery script binds the image buttons before opening them.
-  if (media instanceof HTMLImageElement && media.getAttribute('role') !== 'button')
+  // Wait for the deferred gallery script: some images already carry role="button" in the HTML,
+  // so only the gallery's own flag shows that its click handler is listening.
+  if (media instanceof HTMLImageElement && !(window as Window & { __portfolioGallery?: boolean }).__portfolioGallery)
     return
 
   openedMedia.add(media)

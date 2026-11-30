@@ -233,15 +233,15 @@
     position: static;
   }
   /* Smaller visible circle inside the unchanged 44 × 44 px tap target. */
-  .gg-gallery-actions .media-share-trigger,
-  .gg-gallery-actions .media-share-trigger:hover,
-  .gg-gallery-actions .media-share[open] > .media-share-trigger {
+  .gg-gallery-share .media-share-trigger,
+  .gg-gallery-share .media-share-trigger:hover,
+  .gg-gallery-share .media-share[open] > .media-share-trigger {
     position: relative;
     isolation: isolate;
     border-color: transparent;
     background: transparent;
   }
-  .gg-gallery-actions .media-share-trigger::before {
+  .gg-gallery-share .media-share-trigger::before {
     content: '';
     position: absolute;
     z-index: -1;
@@ -250,18 +250,18 @@
     border-radius: 50%;
     background: var(--share-bg);
   }
-  .gg-gallery-actions .media-share-trigger:hover::before,
-  .gg-gallery-actions .media-share[open] > .media-share-trigger::before {
+  .gg-gallery-share .media-share-trigger:hover::before,
+  .gg-gallery-share .media-share[open] > .media-share-trigger::before {
     border-color: var(--share-accent);
     background: #31484d;
   }
-  .gg-gallery-actions .media-share-trigger .media-share-icon {
+  .gg-gallery-share .media-share-trigger .media-share-icon {
     width: 15px;
     height: 15px;
   }
-  /* Gallery menu: one column of circles under Share, labels to their left. */
-  .gg-gallery-actions .media-share-panel {
-    right: 0;
+  /* Gallery menu: one column of circles above Share; More grows it upward, labels to their left. */
+  .gg-gallery-share .media-share-panel {
+    inset: auto 0 calc(100% + 6px) auto;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
@@ -271,15 +271,15 @@
     background: none;
     box-shadow: none;
   }
-  .gg-gallery-actions .media-share-options,
-  .gg-gallery-actions .media-share-more,
-  .gg-gallery-actions .media-share-submenu {
+  .gg-gallery-share .media-share-options,
+  .gg-gallery-share .media-share-more,
+  .gg-gallery-share .media-share-submenu {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     gap: 4px;
   }
-  .gg-gallery-actions .media-share-submenu {
+  .gg-gallery-share .media-share-submenu {
     position: static;
     width: auto;
     padding: 0;
@@ -287,10 +287,10 @@
     background: none;
     box-shadow: none;
   }
-  .gg-gallery-actions .media-share-submenu[hidden] {
+  .gg-gallery-share .media-share-submenu[hidden] {
     display: none;
   }
-  .gg-gallery-actions .media-share-panel .media-share-option {
+  .gg-gallery-share .media-share-panel .media-share-option {
     position: relative;
     isolation: isolate;
     flex-direction: row-reverse;
@@ -301,13 +301,13 @@
     border-radius: 0;
     background: none;
   }
-  .gg-gallery-actions .media-share-option .media-share-icon {
+  .gg-gallery-share .media-share-option .media-share-icon {
     box-sizing: content-box;
     width: 15px;
     height: 15px;
     padding: 14.5px;
   }
-  .gg-gallery-actions .media-share-option::after {
+  .gg-gallery-share .media-share-option::after {
     content: '';
     position: absolute;
     z-index: -1;
@@ -320,67 +320,102 @@
     border-radius: 50%;
     background: var(--share-bg);
   }
-  .gg-gallery-actions .media-share-option:hover::after,
-  .gg-gallery-actions .media-share-option[aria-expanded='true']::after {
+  .gg-gallery-share .media-share-option:hover::after,
+  .gg-gallery-share .media-share-option[aria-expanded='true']::after {
     border-color: var(--share-accent);
     background: #31484d;
   }
-  .gg-gallery-actions .media-share-option span {
+  .gg-gallery-share .media-share-option span {
     padding: 3px 8px;
     border-radius: 999px;
     background: #24353de6;
   }
-  .gg-gallery-actions .media-share-status:not(:empty) {
+  .gg-gallery-share .media-share-status:not(:empty) {
     padding: 4px 8px;
     border-radius: 999px;
     background: #24353de6;
   }
-  .gg-gallery-actions .media-share-panel input {
+  .gg-gallery-share .media-share-panel input {
     width: min(280px, calc(100vw - 32px));
   }
-  .gg-gallery-actions .media-share-panel .media-share-option:hover {
+  .gg-gallery-share .media-share-panel .media-share-option:hover {
     border: 0;
     background: none;
   }
-  .gg-gallery-actions .media-share :focus-visible {
+  .gg-gallery-share .media-share :focus-visible {
     outline-offset: -4px;
   }
-  /* Counter, share circle and close button share one row with equal visible gaps:
-     the 32 px circle sits 6 px inside its tap target, so the counter stops 14 px before it. */
-  .gg-lightbox:has(.gg-gallery-actions .media-share:not([hidden])) .gg-gallery-heading {
-    right: 128px;
+  /* Share sits bottom right, level with the photo thumbnails; only the counter and close stay at the top. */
+  .gg-gallery-share {
+    position: absolute;
+    z-index: 5;
+    right: max(24px, env(safe-area-inset-right));
+    bottom: 57px;
   }
-  .gg-lightbox:has(.gg-gallery-actions .media-share:not([hidden])) .gg-gallery-count {
+  .gg-lightbox:has(.gg-gallery-share .media-share:not([hidden])) .gg-gallery-footer {
+    right: calc(max(24px, env(safe-area-inset-right)) + 56px);
+  }
+  /* The open menu can reach the "next" arrow (phones, landscape, short windows); hide it until the menu closes. */
+  .gg-lightbox:has(.gg-gallery-share .media-share[open]) .gg-lb-next {
+    visibility: hidden;
+  }
+  /* On small screens the open menu sits over the photo; dim the photo so the options stay readable. */
+  @media (max-width: 600px), (max-height: 500px) {
+    .gg-lightbox:has(.gg-gallery-share .media-share[open]) .gg-photo-window {
+      opacity: 0.3;
+      transition: opacity 0.15s;
+    }
+  }
+  /* Counter and close button on one row. */
+  .gg-lightbox .gg-gallery-heading {
+    right: 82px;
+  }
+  .gg-lightbox .gg-gallery-count {
     display: flex;
     align-items: center;
     align-self: flex-start;
     min-height: 44px;
     padding: 0;
   }
-  body:has(#lawn-hardware) .gg-lightbox:has(.gg-gallery-actions .media-share:not([hidden])) .gg-gallery-heading {
+  /* grgaGrow lays the gallery out as a grid: keep the counter clear of × and the thumbnails clear of Share. */
+  body:has(#lawn-hardware) .gg-lightbox .gg-lb-stage .gg-gallery-heading {
     right: auto;
-    margin-right: 108px;
+    margin-right: 70px;
+  }
+  body:has(#lawn-hardware) .gg-lightbox .gg-lb-stage .gg-gallery-count {
+    margin-top: calc(max(24px, env(safe-area-inset-top)) - max(18px, env(safe-area-inset-top)));
+  }
+  body:has(#lawn-hardware)
+    .gg-lightbox:has(.gg-gallery-share .media-share:not([hidden]))
+    .gg-lb-stage
+    .gg-gallery-footer {
+    right: auto;
+    margin-right: 68px;
   }
   @media (max-width: 600px) {
     .gg-gallery-actions {
       top: max(18px, env(safe-area-inset-top));
       right: max(14px, env(safe-area-inset-right));
     }
-    .gg-lightbox:has(.gg-gallery-actions .media-share:not([hidden])) .gg-gallery-heading {
+    .gg-gallery-share {
+      right: max(14px, env(safe-area-inset-right));
+      bottom: 59px;
+    }
+    .gg-lightbox:has(.gg-gallery-share .media-share:not([hidden])) .gg-gallery-footer {
+      right: calc(max(14px, env(safe-area-inset-right)) + 52px);
+    }
+    body:has(#lawn-hardware) .gg-lightbox .gg-lb-stage .gg-gallery-count {
+      margin-top: 0;
+    }
+    .gg-lightbox .gg-gallery-heading {
       top: max(18px, env(safe-area-inset-top));
-      right: max(118px, calc(env(safe-area-inset-right) + 104px));
+      right: max(72px, calc(env(safe-area-inset-right) + 58px));
     }
   }
   @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
     body:has(#lawn-bench, #hardware--foundation) .gg-gallery-actions {
       top: calc(4px + env(safe-area-inset-top));
       right: calc(8px + env(safe-area-inset-right));
-    }
-    body:has(#lawn-bench, #hardware--foundation)
-      .gg-lightbox:has(.gg-gallery-actions .media-share:not([hidden]))
-      .gg-gallery-heading {
-      right: auto;
-      margin-right: 54px;
     }
   }
 </style>
