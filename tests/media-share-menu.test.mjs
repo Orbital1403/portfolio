@@ -26,3 +26,16 @@ test('share menu shows Copy and More; email and the system sheet sit behind More
   assert.equal(script.match(nativeSharePattern)?.length, 1)
   assert.match(script, systemClickPattern)
 })
+
+const galleryFlagPattern = /__portfolioGallery/
+const roleGuardPattern = /getAttribute\('role'\) !== 'button'/
+
+test('a shared photo link waits for the gallery script before opening the photo', async () => {
+  const script = await readFile(new URL('../src/lib/media-share.ts', import.meta.url), 'utf8')
+  const gallery = await readFile(new URL('../public/scripts/gallery.js', import.meta.url), 'utf8')
+  // Some images have role="button" in the HTML, so the role alone does not prove the gallery is listening.
+  assert.doesNotMatch(script, roleGuardPattern)
+  assert.match(script, galleryFlagPattern)
+  assert.ok(gallery.indexOf('window.__portfolioGallery = true') < gallery.indexOf('document.addEventListener(\'click\''))
+  assert.ok(gallery.indexOf('document.addEventListener(\'click\'') < gallery.lastIndexOf('prepare()'))
+})
