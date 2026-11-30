@@ -214,9 +214,12 @@ html.js .site-header:not([data-menu='open']) .site-menu {
     padding: 80px 0 16px 14px;
     margin: 0 0 0 -14px;
     border-bottom: 0;
-    max-height: 100vh;
+    /* Leave room for the footer, which stays below the column, so every link remains reachable. */
+    max-height: calc(100vh - var(--site-footer-height, 112px));
+    max-height: calc(100dvh - var(--site-footer-height, 112px));
     box-sizing: border-box;
     overflow-y: auto;
+    overscroll-behavior: contain;
     scrollbar-width: none;
   }
   .site-header::-webkit-scrollbar {
@@ -270,7 +273,9 @@ html.js .site-header:not([data-menu='open']) .site-menu {
     grid-column: 2;
     grid-row: 2;
     align-self: end;
-    padding: 28px 0;
+    position: sticky;
+    bottom: 0;
+    padding: 24px 0 28px;
   }
   /* Theme toggle sits with the profile links. */
   .social-theme {
@@ -350,5 +355,63 @@ html.js .site-header:not([data-menu='open']) .site-menu {
 @media (min-width: 1024px) and (max-height: 540px) {
   .site-header {
     position: static;
+  }
+}
+
+/* Shorter desktop windows: tighten the side column so navigation, page contents
+   and the footer fit without a scroll bar. */
+@media (min-width: 1024px) and (max-height: 900px) {
+  .site-header {
+    gap: 16px;
+    padding-top: 40px;
+  }
+  .site-header .site-identity {
+    padding-bottom: 14px;
+  }
+  .site-menu {
+    container-type: inline-size;
+  }
+  .site-menu .nav-menu {
+    gap: 4px;
+  }
+  .page-contents {
+    padding-top: 12px;
+  }
+  .page-contents p {
+    margin-bottom: 4px;
+  }
+  .page-contents a {
+    padding-block: 2px;
+  }
+  .site-footer {
+    padding: 14px 0 18px;
+  }
+}
+@media (min-width: 1024px) and (max-height: 800px) {
+  /* Two columns of navigation when the side column is wide enough for them. */
+  @container (min-width: 250px) {
+    .site-menu .nav-menu {
+      display: grid;
+      grid-template-columns: repeat(2, max-content);
+      gap: 6px 12px;
+    }
+  }
+}
+@media (min-width: 1024px) and (max-height: 700px) {
+  .site-header {
+    gap: 10px;
+    padding-top: 24px;
+  }
+  .site-header .site-identity .identity-name {
+    font-size: 26px;
+  }
+  .site-menu .nav-menu {
+    row-gap: 2px;
+  }
+  .page-contents a {
+    padding-block: 1px;
+  }
+  .site-footer {
+    padding: 10px 0 12px;
   }
 }
