@@ -7,7 +7,9 @@ function createMenu(host: HTMLElement) {
   const menu = original.cloneNode(true) as HTMLDetailsElement
   const trigger = menu.querySelector('summary')!
   const copy = menu.querySelector<HTMLButtonElement>('[data-share-copy]')!
-  const whatsapp = menu.querySelector<HTMLAnchorElement>('[data-share-whatsapp]')!
+  const more = menu.querySelector<HTMLButtonElement>('[data-share-more]')!
+  const submenu = menu.querySelector<HTMLElement>('[data-share-submenu]')!
+  const email = menu.querySelector<HTMLAnchorElement>('[data-share-email]')!
   const system = menu.querySelector<HTMLButtonElement>('[data-share-system]')!
   const manual = menu.querySelector<HTMLInputElement>('[data-share-manual]')!
   const status = menu.querySelector<HTMLElement>('[role="status"]')!
@@ -26,7 +28,21 @@ function createMenu(host: HTMLElement) {
     manual.hidden = true
   }
 
+  function setMore(open: boolean) {
+    submenu.hidden = !open
+    more.setAttribute('aria-expanded', String(open))
+  }
+
+  more.addEventListener('click', () => {
+    clearFeedback()
+    setMore(submenu.hidden)
+  })
+  email.addEventListener('click', () => {
+    menu.open = false
+  })
+
   copy.addEventListener('click', async () => {
+    setMore(false)
     const copiedUrl = url
     try {
       await navigator.clipboard.writeText(copiedUrl)
@@ -41,6 +57,7 @@ function createMenu(host: HTMLElement) {
 
   system.hidden = typeof navigator.share !== 'function'
   system.addEventListener('click', async () => {
+    setMore(false)
     const sharedUrl = url
     try {
       await navigator.share({ title, url: sharedUrl })
@@ -54,15 +71,24 @@ function createMenu(host: HTMLElement) {
   })
 
   menu.addEventListener('toggle', () => {
-    if (!menu.open)
+    if (!menu.open) {
       clearFeedback()
+      setMore(false)
+    }
   })
   menu.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menu.open) {
       event.stopPropagation()
       event.preventDefault()
-      menu.open = false
-      trigger.focus()
+      // The first Escape closes the "More" list, the next one the whole menu.
+      if (!submenu.hidden) {
+        setMore(false)
+        more.focus()
+      }
+      else {
+        menu.open = false
+        trigger.focus()
+      }
     }
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight')
       event.stopPropagation()
@@ -78,7 +104,7 @@ function createMenu(host: HTMLElement) {
     menu.hidden = !url
     manual.value = url
     if (url)
-      whatsapp.href = `https://wa.me/?text=${encodeURIComponent(`${title}\n${url}`)}`
+      email.href = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`
   }
 }
 

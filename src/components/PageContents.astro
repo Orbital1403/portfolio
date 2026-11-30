@@ -1,0 +1,18 @@
+---
+/** "On this page" links for the side column; the layout marks the section being read. */
+interface Props {
+  sections: [id: string, label: string][]
+}
+
+const { sections } = Astro.props
+---
+
+<nav class="page-contents" aria-label="On this page">
+  <p>ON THIS PAGE</p>{
+    sections.map(([id, label]) => (
+      <a data-no-swup href={`#${id}`}>
+        {label}
+      </a>
+    ))
+  }
+</nav>

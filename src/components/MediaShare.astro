@@ -16,28 +16,36 @@
           </svg>
           <span>Copy</span>
         </button>
-        <a class="media-share-option" data-share-whatsapp target="_blank" rel="noopener noreferrer" data-astro-reload>
-          <svg class="media-share-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20.5 12a8.5 8.5 0 0 1-12.8 7.3l-4.2 1.2 1.2-4.2A8.5 8.5 0 1 1 20.5 12Z"></path>
-            <path
-              d="M9 7.5h1l1.2 2.4-1.1 1.1a5.9 5.9 0 0 0 2.9 2.9l1.1-1.1 2.4 1.2v1c0 .7-.6 1.3-1.3 1.3-3.7 0-7.5-3.8-7.5-7.5 0-.7.6-1.3 1.3-1.3Z"
-            ></path>
-          </svg>
-          <span>WhatsApp</span>
-        </a>
-        <button
-          class="media-share-option"
-          type="button"
-          aria-label="More sharing options"
-          title="More sharing options"
-          data-share-system
-          hidden
-        >
-          <svg class="media-share-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5.5 12h.01M12 12h.01M18.5 12h.01" stroke-width="3"></path>
-          </svg>
-          <span>More</span>
-        </button>
+        <div class="media-share-more">
+          <button
+            class="media-share-option"
+            type="button"
+            aria-label="More sharing options"
+            title="More sharing options"
+            aria-expanded="false"
+            data-share-more
+          >
+            <svg class="media-share-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5.5 12h.01M12 12h.01M18.5 12h.01" stroke-width="3"></path>
+            </svg>
+            <span>More</span>
+          </button>
+          <div class="media-share-submenu" data-share-submenu hidden>
+            <a class="media-share-option not-underline-hover" data-share-email data-astro-reload>
+              <svg class="media-share-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3.5" y="5.5" width="17" height="13" rx="2"></rect>
+                <path d="m4 7 8 6 8-6"></path>
+              </svg>
+              <span>Email</span>
+            </a>
+            <button class="media-share-option" type="button" data-share-system hidden>
+              <svg class="media-share-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 15V4m0 0L8 8m4-4 4 4M6 11H5v9h14v-9h-1"></path>
+              </svg>
+              <span>Share via system…</span>
+            </button>
+          </div>
+        </div>
       </div>
       <input type="url" readonly aria-label="Link to copy" data-share-manual hidden />
       <span class="media-share-status" role="status">Link copied</span>
@@ -156,8 +164,31 @@
   .media-share-option span {
     color: var(--share-text);
   }
-  .media-share-option[data-share-whatsapp] .media-share-icon {
-    color: #a6dfae;
+  .media-share-more {
+    position: relative;
+  }
+  .media-share-submenu {
+    position: absolute;
+    z-index: 1;
+    top: calc(100% + 6px);
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    width: max-content;
+    padding: 5px;
+    border: 1px solid var(--share-border);
+    border-radius: 14px;
+    background: var(--share-bg);
+    box-shadow: 0 8px 22px #0004;
+  }
+  .media-share-submenu .media-share-option {
+    justify-content: flex-start;
+  }
+  .mila-video-controls .media-share-submenu {
+    top: auto;
+    bottom: calc(100% + 6px);
   }
   .media-share-panel .media-share-option:hover {
     border-color: var(--share-border);
@@ -201,11 +232,47 @@
   .gg-lightbox .gg-gallery-actions .gg-lb-close {
     position: static;
   }
+  /* Smaller visible circle inside the unchanged 44 × 44 px tap target. */
+  .gg-gallery-actions .media-share-trigger,
+  .gg-gallery-actions .media-share-trigger:hover,
+  .gg-gallery-actions .media-share[open] > .media-share-trigger {
+    position: relative;
+    isolation: isolate;
+    border-color: transparent;
+    background: transparent;
+  }
+  .gg-gallery-actions .media-share-trigger::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 6px;
+    border: 1px solid var(--share-border);
+    border-radius: 50%;
+    background: var(--share-bg);
+  }
+  .gg-gallery-actions .media-share-trigger:hover::before,
+  .gg-gallery-actions .media-share[open] > .media-share-trigger::before {
+    border-color: var(--share-accent);
+    background: #31484d;
+  }
+  .gg-gallery-actions .media-share-trigger .media-share-icon {
+    width: 15px;
+    height: 15px;
+  }
   .gg-gallery-actions .media-share-panel {
     right: -52px;
   }
+  /* Counter, share circle and close button share one row with equal visible gaps:
+     the 32 px circle sits 6 px inside its tap target, so the counter stops 14 px before it. */
   .gg-lightbox:has(.gg-gallery-actions .media-share:not([hidden])) .gg-gallery-heading {
-    right: 146px;
+    right: 128px;
+  }
+  .gg-lightbox:has(.gg-gallery-actions .media-share:not([hidden])) .gg-gallery-count {
+    display: flex;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 44px;
+    padding: 0;
   }
   body:has(#lawn-hardware) .gg-lightbox:has(.gg-gallery-actions .media-share:not([hidden])) .gg-gallery-heading {
     right: auto;
@@ -217,7 +284,8 @@
       right: max(14px, env(safe-area-inset-right));
     }
     .gg-lightbox:has(.gg-gallery-actions .media-share:not([hidden])) .gg-gallery-heading {
-      right: 124px;
+      top: max(18px, env(safe-area-inset-top));
+      right: max(118px, calc(env(safe-area-inset-right) + 104px));
     }
   }
   @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {

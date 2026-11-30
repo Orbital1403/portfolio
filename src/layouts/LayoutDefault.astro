@@ -129,6 +129,21 @@ const lang = themeConfig.appearance.locale ?? 'en-us'
       }
       initMenu()
       document.addEventListener('astro:page-load', initMenu)
+
+      // The side column scrolls above the footer; keep its height in step with the footer.
+      const footerSize = new ResizeObserver(([entry]) => {
+        const height = Math.ceil(entry.target.getBoundingClientRect().height)
+        document.documentElement.style.setProperty('--site-footer-height', `${height}px`)
+      })
+      function observeFooter() {
+        footerSize.disconnect()
+        const footer = document.querySelector('.site-footer')
+        if (footer) {
+          footerSize.observe(footer)
+        }
+      }
+      observeFooter()
+      document.addEventListener('astro:page-load', observeFooter)
       document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') {
           closeMenu()
@@ -140,8 +155,28 @@ const lang = themeConfig.appearance.locale ?? 'en-us'
         link: HTMLAnchorElement
         target: HTMLElement
       }[] = []
+      // A heading inside a closed disclosure has no position; use the outermost closed disclosure instead.
+      function visibleTarget(target: HTMLElement) {
+        let visible = target
+        let closed = target.parentElement?.closest<HTMLDetailsElement>('details:not([open])')
+        while (closed) {
+          visible = closed
+          closed = closed.parentElement?.closest<HTMLDetailsElement>('details:not([open])')
+        }
+        return visible
+      }
+      function openTarget(target: HTMLElement) {
+        if (target instanceof HTMLDetailsElement) {
+          target.open = true
+        }
+        let disclosure = target.parentElement?.closest('details')
+        while (disclosure) {
+          disclosure.open = true
+          disclosure = disclosure.parentElement?.closest('details')
+        }
+      }
       function markCurrent() {
-        const passed = sections.filter((section) => section.target.getBoundingClientRect().top < 140)
+        const passed = sections.filter((section) => visibleTarget(section.target).getBoundingClientRect().top < 140)
         const current = passed.at(-1) ?? sections[0]
         for (const { link } of sections) link.removeAttribute('aria-current')
         current?.link.setAttribute('aria-current', 'location')
@@ -153,6 +188,23 @@ const lang = themeConfig.appearance.locale ?? 'en-us'
         markCurrent()
       }
       addEventListener('scroll', markCurrent, { passive: true })
+      // Contents links open the disclosures around their section before the browser scrolls to it.
+      document.addEventListener('click', (event) => {
+        const link = (event.target as Element | null)?.closest?.<HTMLAnchorElement>('.page-contents a[href^="#"]')
+        const target = link && document.getElementById(decodeURIComponent(link.hash.slice(1)))
+        if (target) {
+          openTarget(target)
+        }
+      })
+      function openFromHash() {
+        const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))
+        if (target && visibleTarget(target) !== target) {
+          openTarget(target)
+          target.scrollIntoView()
+        }
+      }
+      addEventListener('hashchange', openFromHash)
+      openFromHash()
       collectSections()
       document.addEventListener('astro:page-load', collectSections)
     </script>

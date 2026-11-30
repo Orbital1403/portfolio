@@ -1,4 +1,5 @@
 ---
+import PageContents from '~/components/PageContents.astro'
 import TopicIcon from '~/components/TopicIcon.astro'
 import HobbyVideo from '~/components/HobbyVideo.astro'
 import { Code } from 'astro:components'
@@ -287,6 +288,17 @@ const hardwareGallery = [
     license: { label: 'CC BY-SA 2.5', url: 'https://creativecommons.org/licenses/by-sa/2.5/' },
   },
 ]
+
+const sections: [string, string][] = [
+  ['lawn-intro', 'Intro and video'],
+  ['lawn-probe-service', 'Probe diagnostics'],
+  ['lawn-hardware', 'How the system works'],
+  ['lawn-install', 'Installing the probes'],
+  ['lawn-firmware', 'Bench tests and firmware'],
+  ['lawn-equipment', 'Equipment and software'],
+  ['lawn-reliability', 'Reading reliability'],
+  ['lawn-next', 'Next steps'],
+]
 ---
 
 <LayoutDefault
@@ -297,8 +309,9 @@ const hardwareGallery = [
   title="grgaGrow — When does my lawn actually need water? — Gordan Grgić"
   description="Two probes in my 49 m² lawn send soil moisture and temperature to the cloud over Wi-Fi. The readings are public on a live page."
 >
+  <PageContents slot="aside" sections={sections} />
   <div class="lawn-notes" style={{ '--grow-th-light': thLiveGreen, '--grow-thp': thpLiveBlue }}>
-    <header class="lawn-heading">
+    <header id="lawn-intro" class="lawn-heading">
       <p class="eyebrow"><strong>grgaGrow</strong> / soil monitoring</p>
       <h1><TopicIcon name="garden" heading />When does my lawn actually need water?</h1>
       <p class="lede">I want to see how quickly the soil on my 49 m² lawn dries out in the sun and in the shade.</p>
@@ -680,7 +693,7 @@ const hardwareGallery = [
           </figcaption>
         </figure>
       </details>
-      <details class="evidence-block project-disclosure firmware-disclosure">
+      <details id="lawn-firmware" class="evidence-block project-disclosure firmware-disclosure">
         <DisclosureSummary icon="firmware">Bench photos and firmware notes</DisclosureSummary>
         <p>
           The grgaGrow firmware runs on a Waveshare ESP32-S3-RS485-CAN Rev 2.2. It polls a temperature-and-moisture
@@ -1318,6 +1331,20 @@ const hardwareGallery = [
 </script>
 
 <style>
+  /* Sections reached from the side contents keep a little space above them. */
+  :global(
+    :is(
+      #lawn-probe-service,
+      #lawn-hardware,
+      #lawn-install,
+      #lawn-firmware,
+      #lawn-equipment,
+      #lawn-reliability,
+      #lawn-next
+    )
+  ) {
+    scroll-margin-top: 24px;
+  }
   .lawn-notes {
     --project-disclosure-gap: 16px;
     --grow-accent: #39776c;

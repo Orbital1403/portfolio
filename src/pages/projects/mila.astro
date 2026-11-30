@@ -1,9 +1,10 @@
 ---
+import PageContents from '~/components/PageContents.astro'
 import TopicIcon from '~/components/TopicIcon.astro'
 import MilaStory from '~/components/MilaStory.astro'
 import '~/styles/video-player.css'
 import LayoutDefault from '~/layouts/LayoutDefault.astro'
-const sections = [
+const sections: [string, string][] = [
   ['from-frustration-to-a-project', 'The idea'],
   ['one-interface-for-everyday-listening', 'The app'],
   ['guide', 'Quick guide'],
@@ -51,15 +52,7 @@ const sections = [
       loading="eager"
     /><figcaption>Now Playing — full-screen album view · Captured from Raspberry Pi</figcaption>
   </figure>
-  <nav slot="aside" class="page-contents" aria-label="On this page">
-    <p>ON THIS PAGE</p>{
-      sections.map(([id, label]) => (
-        <a data-no-swup href={`#${id}`}>
-          {label}
-        </a>
-      ))
-    }
-  </nav>
+  <PageContents slot="aside" sections={sections} />
   <article class="prose"><MilaStory /></article>
   <nav class="project-navigation" aria-label="Other projects">
     <a href="/projects/">← All projects</a><a href="/projects/grgagrow/">02 / grgaGrow →</a>
