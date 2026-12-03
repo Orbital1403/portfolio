@@ -15,7 +15,9 @@ import ProjectOverview from '~/components/ProjectOverview.astro'
     <h1><TopicIcon name="laundry" heading />Our laundry</h1>
     <p class="lead">Check before you carry the laundry downstairs.</p>
     <a class="try-demo" href="/demos/praonica/">Try the prototype ↗</a>
+    <a class="app-login" href="https://laundry.gordangrgic.com/" rel="noopener">Log in to the app →</a>
     <a class="plan-link" href="#system-plan">How it works ↓</a>
+    <p class="app-login-note">Residents and the building owner sign in with their personal invitation.</p>
   </header>
   <div class="project-meta">
     <span>Interactive demo · Integration in development</span><span>Brussels · Shared laundry rooms</span><span
@@ -250,6 +252,26 @@ import ProjectOverview from '~/components/ProjectOverview.astro'
     border: 1px solid currentColor;
     font: 600 13px/1.7 var(--note-font);
   }
+  .app-login {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 9px 14px !important;
+    margin: 20px 0 0 12px;
+    border: 1px solid currentColor;
+    background: var(--uno-colors-primary);
+    color: var(--uno-colors-background) !important;
+    font: 600 13px/1.7 var(--note-font);
+    text-decoration: none !important;
+  }
+  .app-login:hover {
+    filter: brightness(1.12);
+  }
+  .app-login-note {
+    margin: 10px 0 0;
+    font: 11px/1.8 var(--note-font);
+    color: var(--note-color);
+  }
   .plan-link {
     display: inline-flex;
     align-items: center;
@@ -258,6 +280,7 @@ import ProjectOverview from '~/components/ProjectOverview.astro'
     font: 12px/1.7 var(--note-font);
   }
   .try-demo:focus-visible,
+  .app-login:focus-visible,
   .plan-link:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 4px;
@@ -278,6 +301,10 @@ import ProjectOverview from '~/components/ProjectOverview.astro'
     }
   }
   @media (max-width: 480px) {
+    .app-login {
+      margin-left: 0;
+      margin-top: 10px;
+    }
     .plan-link {
       display: flex;
       width: fit-content;

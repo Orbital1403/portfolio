@@ -23,6 +23,12 @@
 /hr/projects/praonica /hr/projects/our-laundry/ 301
 /hr/projects/praonica/ /hr/projects/our-laundry/ 301
 
+# Private laundry app on its own subdomain (login by personal invitation).
+/projects/our-laundry/app /projects/our-laundry/app/ 301
+/projects/our-laundry/app/ https://laundry.gordangrgic.com/ 302
+/hr/projects/our-laundry/app /hr/projects/our-laundry/app/ 301
+/hr/projects/our-laundry/app/ https://laundry.gordangrgic.com/ 302
+
 # Keep older media URLs working after local media cleanup.
 /images/projects/smart-lawn/bench/bench-setup.webp /images/projects/smart-lawn/bench/bench-setup-front.webp 301
 /images/hobbies/interior-painting/finishcontrol-5500-800.jpg /images/hobbies/interior-painting/finishcontrol-5500.jpg 301
