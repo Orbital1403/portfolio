@@ -7,21 +7,21 @@ import ProjectOverview from '~/components/ProjectOverview.astro'
 
 <LayoutDefault
   title="Our laundry — Shared laundry — Gordan Grgić"
-  description="A mobile web project for shared laundry rooms: a simulated preview and a planned system of Wi-Fi electricity meters, Supabase and QR labels."
+  description="Two meters monitor a washer and dryer at home. Try the public simulation to see how a resident can check a machine before carrying the laundry downstairs."
 >
   <header class="page-heading">
     <a class="back-link" href="/projects/">← All projects</a>
     <p class="folio-label">MOBILE WEB + CONNECTED MACHINES / PROJECT 03</p>
     <h1><TopicIcon name="laundry" heading />Our laundry</h1>
     <p class="lead">Check before you carry the laundry downstairs.</p>
-    <a class="try-demo" href="/demos/praonica/">Try the prototype ↗</a>
+    <a class="try-demo" href="/demos/praonica/">Try the demo ↗</a>
     <a class="app-login" href="https://laundry.gordangrgic.com/" rel="noopener">Log in to the app →</a>
     <a class="plan-link" href="#system-plan">How it works ↓</a>
     <p class="app-login-note">Residents and the building owner sign in with their personal invitation.</p>
   </header>
   <div class="project-meta">
-    <span>Interactive demo · Integration in development</span><span>Brussels · Shared laundry rooms</span><span
-      >Python prototype · Planned Wi-Fi system</span
+    <span>Home prototype · Public demo</span><span>Brussels · Shared laundry rooms</span><span
+      >Two Wi-Fi meters · Python</span
     >
   </div>
   <ProjectOverview
@@ -29,11 +29,11 @@ import ProjectOverview from '~/components/ProjectOverview.astro'
     items={[
       {
         label: 'Today',
-        text: 'Interactive demo with simulated states; initial read-only observations from my own washer and dryer.',
+        text: 'The home prototype monitors one washer and one dryer using two electricity meters. A private web app brings together meter readings, reservations and laundry collection confirmations. You can try the public demo with simulated machines.',
       },
       {
         label: 'My role',
-        text: 'Defining machine states, checking them against actual use and planning the path from appliances to the phone.',
+        text: 'I defined when the app should show “Available” and compared the phone display with what was happening at the machines.',
       },
       {
         label: 'Example',
@@ -41,7 +41,7 @@ import ProjectOverview from '~/components/ProjectOverview.astro'
       },
       {
         label: 'Next step',
-        text: 'Verify live integration and complete interruption and recovery checks before a building pilot.',
+        text: 'On both home machines, check what a second resident sees after a connection loss, recovery and laundry collection. This is the next check before a shared-laundry pilot.',
       },
     ]}
   />
@@ -95,19 +95,18 @@ import ProjectOverview from '~/components/ProjectOverview.astro'
         an honest indication when the connection is unavailable.
       </p>
       <p>
-        A finished programme does not mean an empty machine. An open door does not prove that the laundry has been
-        collected. Availability will need a separate, clearly defined confirmation.
+        A finished programme and an open door are separate observations. For “Available”, I look for a confirmed empty
+        drum and a fresh reading showing the machine is idle.
       </p>
       <h2><TopicIcon name="diagnostics" heading />What has actually been checked?</h2>
       <p>
-        Development starts with a personally owned washing machine and dryer, used only as test appliances. Read-only
-        integration has returned real states for operation, the end of a washing cycle, pause and an open dryer door,
-        checked against actual use.
+        In an earlier home test, I compared readings from the AEG interface with the machines themselves. I checked
+        operation, a pause, the end of a wash cycle and an open dryer door.
       </p>
       <p>
-        A local Python application is being developed around those observations. Its new live integration still needs a
-        separate check. The end of a drying cycle, all interruption paths and long-term reliability are not yet
-        confirmed.
+        In the home prototype, a Python program on my Mac read two Shelly Plug PM G3 meters and sent their readings to
+        Supabase. The private web app displays machine status and reading times. I’m still checking long-term operation
+        and recovery after interruptions.
       </p>
       <h2><TopicIcon name="network" heading />A plan for one building.</h2>
       <p>
@@ -115,8 +114,8 @@ import ProjectOverview from '~/components/ProjectOverview.astro'
         add explicit states on supported machines; the system does not depend on every machine having an API.
       </p>
       <p>
-        QR labels are planned for machine identification, check-in and confirmation that the laundry has been collected.
-        The design focuses on status information, without remote starting or stopping.
+        In the private app, a QR code opens the page for the relevant machine. Residents can check in or confirm
+        collection there. Installing labels in a shared laundry room is part of the planned pilot.
       </p>
     </div>
     <aside class="prototype">
@@ -128,7 +127,7 @@ import ProjectOverview from '~/components/ProjectOverview.astro'
         This interactive preview uses simulated examples. It has no connection to real appliances and contains no
         private readings.
       </p>
-      <a class="open-demo" href="/demos/praonica/">Open the mobile prototype ↗</a>
+      <a class="open-demo" href="/demos/praonica/">Open the demo ↗</a>
     </aside>
   </section>
   <LaundrySystemPlan />
