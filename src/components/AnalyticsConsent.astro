@@ -18,6 +18,7 @@
 <script>
   const measurementId = 'G-FBSDVWHLPQ'
   const storageKey = 'portfolio:analytics-consent:v1'
+  const analyticsCookie = /^_ga(?:_|$)/
   const lifetime = 180 * 24 * 60 * 60 * 1000
   const production = ['gordangrgic.com', 'www.gordangrgic.com'].includes(location.hostname)
   const analyticsWindow = window as typeof window & {
@@ -32,12 +33,18 @@
   function readChoice(): typeof choice {
     try {
       const stored = JSON.parse(localStorage.getItem(storageKey) ?? 'null')
-      if (stored && ['granted', 'denied'].includes(stored.choice)
-        && typeof stored.at === 'number' && stored.at <= Date.now() && Date.now() - stored.at < lifetime) {
+      if (
+        stored &&
+        ['granted', 'denied'].includes(stored.choice) &&
+        typeof stored.at === 'number' &&
+        stored.at <= Date.now() &&
+        Date.now() - stored.at < lifetime
+      ) {
         return stored.choice
       }
+    } catch {
+      /* A blocked or unavailable store leaves analytics off by default. */
     }
-    catch { /* A blocked or unavailable store leaves analytics off by default. */ }
     return null
   }
 
@@ -47,6 +54,8 @@
     analyticsWindow['ga-disable-G-FBSDVWHLPQ'] = false
     analyticsWindow.dataLayer = analyticsWindow.dataLayer || []
     analyticsWindow.gtag = function () {
+      // gtag.js expects the arguments object itself, not an array.
+      // eslint-disable-next-line prefer-rest-params
       analyticsWindow.dataLayer!.push(arguments)
     }
     analyticsWindow.gtag('consent', 'default', {
@@ -73,7 +82,7 @@
   function clearAnalyticsCookies() {
     for (const cookie of document.cookie.split(';')) {
       const name = cookie.split('=')[0].trim()
-      if (!/^_ga(?:_|$)/.test(name)) continue
+      if (!analyticsCookie.test(name)) continue
       for (const domain of ['', location.hostname, '.gordangrgic.com']) {
         document.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax${domain ? `; Domain=${domain}` : ''}`
       }
@@ -104,8 +113,11 @@
     const selected = event.target.closest<HTMLButtonElement>('[data-analytics-choice]')?.dataset.analyticsChoice
     if (selected !== 'granted' && selected !== 'denied') return
     choice = selected
-    try { localStorage.setItem(storageKey, JSON.stringify({ choice, at: Date.now() })) }
-    catch { /* Honour the choice for this page even when storage is blocked. */ }
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({ choice, at: Date.now() }))
+    } catch {
+      /* Honour the choice for this page even when storage is blocked. */
+    }
     if (banner) {
       banner.hidden = true
     }
@@ -119,8 +131,7 @@
     openedFromSettings = false
     if (choice === 'granted') {
       startAnalytics()
-    }
-    else {
+    } else {
       analyticsWindow['ga-disable-G-FBSDVWHLPQ'] = true
       clearAnalyticsCookies()
       // Unload the library and its automatic event listeners on withdrawal.
@@ -133,15 +144,16 @@
       analyticsWindow['ga-disable-G-FBSDVWHLPQ'] = true
       clearAnalyticsCookies()
       location.reload()
-    }
-    else init()
+    } else init()
   })
   init()
   document.addEventListener('astro:page-load', init)
 </script>
 
 <style>
-  [hidden] { display: none !important; }
+  [hidden] {
+    display: none !important;
+  }
   :global(.site-footer) {
     display: flex;
     flex-wrap: wrap;
@@ -184,9 +196,21 @@
     text-align: left;
     text-shadow: none;
   }
-  h2 { margin: 0 0 6px; font: 600 15px var(--body-font, sans-serif); }
-  p { margin: 0; font-size: 13px; line-height: 1.5; }
-  .analytics-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  h2 {
+    margin: 0 0 6px;
+    font: 600 15px var(--body-font, sans-serif);
+  }
+  p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .analytics-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
   .analytics-actions button {
     flex: 1 1 120px;
     min-height: 44px;

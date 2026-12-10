@@ -900,8 +900,8 @@ html.dark main .prose .case-steps dt {
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto minmax(0, 1fr) auto;
       place-items: stretch;
-      padding: env(safe-area-inset-top) calc(60px + env(safe-area-inset-right))
-        env(safe-area-inset-bottom) calc(60px + env(safe-area-inset-left));
+      padding: env(safe-area-inset-top) calc(60px + env(safe-area-inset-right)) env(safe-area-inset-bottom)
+        calc(60px + env(safe-area-inset-left));
     }
     .gg-gallery-heading,
     .gg-photo-window,
@@ -953,15 +953,14 @@ html.dark main .prose .case-steps dt {
 body:has(#lawn-hardware) .gg-lightbox {
   .gg-lb-stage {
     display: grid;
-    grid-template: "heading heading heading" fit-content(42%)
-      "previous photo next" minmax(0, 1fr)
-      "footer footer footer" auto / 44px minmax(0, 1fr) 44px;
+    grid-template:
+      'heading heading heading' fit-content(42%)
+      'previous photo next' minmax(0, 1fr)
+      'footer footer footer' auto / 44px minmax(0, 1fr) 44px;
     place-items: stretch;
     gap: 8px;
-    padding: max(18px, env(safe-area-inset-top))
-      max(12px, env(safe-area-inset-right))
-      max(12px, env(safe-area-inset-bottom))
-      max(12px, env(safe-area-inset-left));
+    padding: max(18px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+      max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   }
   .gg-gallery-heading,
   .gg-photo-window,
@@ -1011,10 +1010,11 @@ body:has(#lawn-hardware) .gg-lightbox {
 @media (max-width: 600px) {
   body:has(#lawn-hardware) .gg-lightbox {
     .gg-lb-stage {
-      grid-template: "heading heading heading" fit-content(42%)
-        "photo photo photo" minmax(0, 1fr)
-        "previous . next" auto
-        "footer footer footer" auto / 44px minmax(0, 1fr) 44px;
+      grid-template:
+        'heading heading heading' fit-content(42%)
+        'photo photo photo' minmax(0, 1fr)
+        'previous . next' auto
+        'footer footer footer' auto / 44px minmax(0, 1fr) 44px;
     }
   }
 }

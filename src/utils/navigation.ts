@@ -1,4 +1,5 @@
 const trailingSlashes = /\/+$/
+const croatianPrefix = /^\/hr(?=\/|$)/
 
 /** Compare site paths consistently before and after client-side navigation. */
 export function normalizePath(path: string, base = '/') {
@@ -6,7 +7,7 @@ export function normalizePath(path: string, base = '/') {
   const relative = prefix && (path === prefix || path.startsWith(`${prefix}/`))
     ? path.slice(prefix.length)
     : path
-  const localized = relative.replace(/^\/hr(?=\/|$)/, '')
+  const localized = relative.replace(croatianPrefix, '')
   return localized.replace(trailingSlashes, '') || '/'
 }
 
