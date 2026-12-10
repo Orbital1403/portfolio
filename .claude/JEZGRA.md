@@ -26,6 +26,7 @@ Ista jezgra vrijedi na Macu (`~/.claude/CLAUDE.md`) i u cloud nitima (`<projekt>
 ## Razine dokaza (uvijek ih navedi)
 kod postoji → lokalni testovi → CI → instalirano/objavljeno → korisnik fizički potvrdio.
 Status iz API-ja nije fizička potvrda. Nepoznato stanje nije potvrđeni kvar. Stari rezultat vrijedi samo za svoju verziju i okruženje.
+Za tvrdnju o trenutnom stanju uređaja, objave ili projekta koristi svjež izvor mjerodavan baš za taj cilj i razinu dokaza: za uređaj njegov zadnji zapis primjene ili dopuštenu provjeru uređaja, za objavu živu stranicu, za kod Git. Noviji commit ili status ne dokazuje što radi na cilju; starija bilješka, memorija i sažetak nisu izvor. Navedi izvor s datumom ili vremenom provjere. Ako imaš samo podatke o kodu, reci što je potvrđeno u kodu, a stanje cilja označi kao nepotvrđeno. Ovo ne daje ovlast za pristup uređaju ili produkciji.
 
 ## Prije netrivijalnog posla
 Tri retka: **Promjena** (što i gdje), **Odobrenje** (što pokriva), **Rizik** (najgore što može poći krivo i kako natrag). Zatim: rezultat, uvjet završetka, najmanje dovoljne provjere.
