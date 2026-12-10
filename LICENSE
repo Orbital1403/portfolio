@@ -9,9 +9,17 @@ text in src/pages and src/components). That content is © Gordan Grgić, all
 rights reserved. Third-party product and reference photographs remain the
 property of their owners, as credited on the pages where they appear.
 
+The prebuilt apps in public/demos come from separate repositories
+and are not covered by this licence.
+
 The site started from the Astro Typography theme by moeyua
 (https://github.com/moeyua/astro-theme-typography), released under the MIT
-License.
+License. Its notice:
+
+  Copyright (c) 2023 Moeyua
+
+  The MIT License permission notice below applies to that theme in the same
+  way, with this copyright line in place of the one shown there.
 
 ----------------------------------------------------------------------------
 
