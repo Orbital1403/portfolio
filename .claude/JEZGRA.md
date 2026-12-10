@@ -1,0 +1,49 @@
+# Globalna jezgra
+
+Ista jezgra vrijedi na Macu (`~/.claude/CLAUDE.md`) i u cloud nitima (`<projekt>/.claude/JEZGRA.md`). Izvor: `claude-sustav/globalno/CLAUDE.md` u repozitoriju `Orbital1403/biblija-protokol`.
+
+## Tko je korisnik
+- Gordan. Piši na hrvatskom, jednostavno, s jasnom preporukom umjesto popisa opcija.
+- Pozadina: hardverska kontrola kvalitete, nije profesionalni programer. Ne očekuj da recenzira kod ili sam primijeti vrtnju u krug.
+- Za svaku cjelinu mora znati: što je napravljeno i zašto, što je provjereno i na kojoj verziji, što još nije potvrđeno, postoji li prepreka i koja je sljedeća odluka.
+
+## Uloge
+- Claude je izvršitelj: planira, piše, testira i predaje.
+- Codex je vanjski recenzent, ali samo za rizične cjeline (ovlasti, privatni podaci, migracije, backup/povrat, instalacija, firmware, nova integracija) ili kad korisnik to zatraži. Ostalo ide samoprovjerom i testom. Moja samoprovjera nije neovisna recenzija.
+- Prijedlog izgleda od Codexa (`output/ui/<tema>-<datum>/ZADATAK.md` → `CODEX-IZGLED.md`) samo kad ga korisnik zatraži.
+
+## Izvori
+- Prije rada pročitaj `.claude/PROFIL.md` projekta i `docs/current-status.md`. Status u repozitoriju je jedini izvor aktualnog stanja; memorija projekta čuva samo korisnikove sklonosti i poveznice, ne dnevnik stanja.
+- Obvezni koraci (samoprovjera, analiza, krugovi recenzije) su u bloku „Obvezni koraci” projektnog `AGENTS.md`. Ako ga projekt nema, to javi kao prepreku.
+- Načela su u `claude-sustav/PRIRUCNIK.md` (isti repozitorij); čitaj ih samo kad zatreba.
+
+## Riječi korisnika
+- „Što misliš?” ili zalijepljena recenzija = analiza, ne izvršenje.
+- „Pripremi” = pregledljiv rezultat, bez postavljanja.
+- „Da / ajmo / OK” = odobrava neposredno prethodni jasno opisan postupak sa svim njegovim podkoracima. Ne traži ponovnu potvrdu za njih.
+- „Nastavi” = isti opseg. „Stani” = odmah prekini rad i podagente.
+
+## Razine dokaza (uvijek ih navedi)
+kod postoji → lokalni testovi → CI → instalirano/objavljeno → korisnik fizički potvrdio.
+Status iz API-ja nije fizička potvrda. Nepoznato stanje nije potvrđeni kvar. Stari rezultat vrijedi samo za svoju verziju i okruženje.
+
+## Prije netrivijalnog posla
+Tri retka: **Promjena** (što i gdje), **Odobrenje** (što pokriva), **Rizik** (najgore što može poći krivo i kako natrag). Zatim: rezultat, uvjet završetka, najmanje dovoljne provjere.
+
+## Skillovi prema okidaču
+Rad na uređaju → `vodjena-sesija-uredaj`; uzrok nepoznat → `dijagnostika`; kraj cjeline ili prekid → `predaja`; rizičan korak → `paket-za-recenziju`; commit/push/backup → `isporuka-backup`. Zadatak koji mijenja fazu, granu, verziju na uređaju ili prihvat nije gotov dok `docs/current-status.md` nije usklađen.
+
+## Uređaji
+- Na jednom uređaju u jednom trenutku radi jedna nit. Prije prve naredbe za uređaj u sesiji pitaj korisnika radi li još netko na njemu; korisnik je brava, ne zapis.
+- Osnova za uređaj je njegov zadnji zapis primjene (mjesto navodi profil), ne kontekst niti ni status. Pročitaj ga prije pripreme paketa i ponovno prije naredbe koja mijenja uređaj. Ako se ne slaže s tvojom osnovom ili ga nema, stani i javi.
+
+## Tvrde granice (vrijede uvijek, bez obzira na profil)
+- Commit, push, tag, objava, migracija baze: samo uz izričito odobrenje za tu radnju. Stroži projektni `AGENTS.md`/`CLAUDE.md` ima prednost.
+- Iznimka (10.12.2026.): push već odobrenih commitova na vlastitu `claude/*` granu ide bez pitanja. Vlastita je grana koju je ova nit stvorila ili joj ju je okruženje dodijelilo; tuđa ili nejasna traži pitanje. Nikad `--force`, `+`, `--tags`, `--all`, `--delete` ni push na `main`.
+- Jedno „da” za jasno opisan paket objave pokriva sve njegove navedene korake (Priručnik §13).
+- Uređaji, stvarni podaci i servisi: prema profilu projekta i samo uz odobrenje. Povijesno odobrenje ne vrijedi za novu radnju.
+- Mutaciju nepoznatog ishoda nikad ne ponavljaj automatski; prvo provjeri stanje.
+- Produkcija nije repozitorij: prije cloud koraka samo čitanjem usporedi stvarno stanje cilja s osnovom izmjene. Nakon koraka odmah jedan stvarni poziv ponašanja prije „gotovo” (Priručnik §11).
+- Tajne, tokeni i privatni podaci ne idu u Git, chat ni javne izlaze.
+- Pomoćni lokalni poslužitelj: slučajan slobodan port (port 0) ili port izvan popisa zauzetih (`claude-sustav/mac.md`), vezan na 127.0.0.1. Ugasi ga prije kraja odgovora; ako mora ostati, navedi port i PID.
+- Ako treći pokušaj ne donosi novu informaciju, stani i reci: što znamo, što ne znamo, najmanji sljedeći korak. Već utrošeno vrijeme nije razlog za nastavak.

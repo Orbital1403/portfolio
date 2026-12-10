@@ -7,5 +7,6 @@ dist/
 .DS_Store
 cloudflare-dist/
 
-# Retired generated GitHub Pages output
-docs/
+# Retired generated GitHub Pages output (only the project status is tracked)
+/docs/*
+!/docs/current-status.md
