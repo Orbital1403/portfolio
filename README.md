@@ -1,6 +1,8 @@
 # Gordan Grgić - personal portfolio
 
-A personal portfolio retaining the Typography theme's technical-paper background and distinctive display font. It presents practical technical experience, MILA\* (an audio streamer in development), other hands-on projects and this website as a web project.
+Bilingual (English/Croatian) portfolio of Gordan Grgić, published at https://gordangrgic.com/. It presents his experience in systems testing and integration and three hardware/software projects: MILA\* (a Raspberry Pi audio streamer, Pi 1.0), grgaGrow (soil monitoring with RS485 probes and an ESP32, with a public Live view) and Our laundry (washer and dryer status for a shared laundry room), plus hands-on projects and this website itself. The design keeps the Typography theme's technical-paper background and display font.
+
+Croatian pages are generated from the English build with `scripts/hr.json`; the build fails if any text has no Croatian translation. See LICENSE for what the MIT License covers.
 
 ## Development
 

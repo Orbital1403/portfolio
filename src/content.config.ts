@@ -14,6 +14,7 @@ const hobbyPhoto = z.preprocess(
     src: z.string(),
     size: z.tuple([z.number().int().positive(), z.number().int().positive()]).optional(),
     fullRow: z.boolean().optional(),
+    alt: z.string().optional(),
   }),
 )
 

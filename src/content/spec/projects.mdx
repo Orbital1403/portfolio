@@ -1,6 +1,6 @@
 ---
 title: "Project notes"
-description: "MILA*: a personal audio streamer in development, combining hardware, music, software and careful testing."
+description: "How this bilingual portfolio is built and published."
 ---
 
 import TopicIcon from '~/components/TopicIcon.astro'
@@ -11,9 +11,14 @@ import TopicIcon from '~/components/TopicIcon.astro'
 
 **Personal website · Published and evolving**
 
-This website is also one of my projects. I am adapting an existing Astro theme into a portfolio that connects my experience, practical work and current interests.
+This website is also one of my projects. It started from the Typography theme for Astro, which still gives it the technical-paper background and display typeface. Since then it has grown into its own build:
 
-The technical-paper background and distinctive typography are retained from the original theme. I am refining the structure, writing, project presentation, responsive layouts and small interactions.
+- English and Croatian pages from one design. The build checks every page pair and stops if a translation is missing.
+- A custom video player and photo galleries, with a share link for every photograph and video.
+- Responsive WebP images and lazy loading, so phones download smaller files.
+- Google Analytics only after consent, and a privacy notice that names each service the site uses.
+- Automated tests for galleries, video playback, sharing and the laundry demo, run with lint and type checks on every change.
+- Hosting on Cloudflare Pages, with redirects that keep older links working.
 
 The aim is a clear, honest account of what I have done and what I am learning, with photographs and project notes that make the work tangible.
 

@@ -116,7 +116,7 @@ export async function writeMediaPages(root, entries, escape) {
     const title = escape(entry.name)
     const poster = entry.origin + previews.get(pathname)
     const href = escape(entry.target)
-    const label = entry.language === 'hr' ? 'Otvori u portfoliju' : 'Open in portfolio'
+    const label = entry.language === 'hr' ? 'Otvorite u portfoliju' : 'Open in portfolio'
     const output = join(root, entry.link.slice(1), 'index.html')
     await mkdir(dirname(output), { recursive: true })
     // A static page exposes its preview before browser JavaScript opens the original article.
