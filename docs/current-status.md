@@ -4,11 +4,11 @@
 
 ## Zadnje objave
 
-| Datum | Što |
-|---|---|
+| Datum       | Što                                                                                                                      |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------ |
 | 10.12.2026. | Lint očišćen i uključen u CI (#63); hi-fi video prekodiran u H.264 (#62); osobni e-mail uklonjen iz `package.json` (#60) |
-| 9.12.2026. | grgaGrow: oborine ispod vlage tla u Owner povijesti (#59) |
-| 6.12.2026. | Our laundry: pojašnjeni kućni prototip, javni demo i planirani pilot |
+| 9.12.2026.  | grgaGrow: oborine ispod vlage tla u Owner povijesti (#59)                                                                |
+| 6.12.2026.  | Our laundry: pojašnjeni kućni prototip, javni demo i planirani pilot                                                     |
 
 Starija povijest je u Git povijesti i PR-ovima.
 
