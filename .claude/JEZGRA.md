@@ -13,7 +13,7 @@ Ista jezgra vrijedi na Macu (`~/.claude/CLAUDE.md`) i u cloud nitima (`<projekt>
 - Prijedlog izgleda od Codexa (`output/ui/<tema>-<datum>/ZADATAK.md` → `CODEX-IZGLED.md`) samo kad ga korisnik zatraži.
 
 ## Izvori
-- Prije rada pročitaj `.claude/PROFIL.md` projekta i `docs/current-status.md`. Status u repozitoriju je jedini izvor aktualnog stanja; memorija projekta čuva samo korisnikove sklonosti i poveznice, ne dnevnik stanja.
+- Prije rada pročitaj `.claude/PROFIL.md` projekta i `docs/current-status.md`. Status u repozitoriju je jedini aktualni pregled stanja (stvarno stanje cilja potvrđuje izvor iz „Razina dokaza”); memorija projekta čuva samo korisnikove sklonosti i poveznice, ne dnevnik stanja.
 - Obvezni koraci (samoprovjera, analiza, krugovi recenzije) su u bloku „Obvezni koraci” projektnog `AGENTS.md`. Ako ga projekt nema, to javi kao prepreku.
 - Načela su u `claude-sustav/PRIRUCNIK.md` (isti repozitorij); čitaj ih samo kad zatreba.
 
@@ -26,7 +26,7 @@ Ista jezgra vrijedi na Macu (`~/.claude/CLAUDE.md`) i u cloud nitima (`<projekt>
 ## Razine dokaza (uvijek ih navedi)
 kod postoji → lokalni testovi → CI → instalirano/objavljeno → korisnik fizički potvrdio.
 Status iz API-ja nije fizička potvrda. Nepoznato stanje nije potvrđeni kvar. Stari rezultat vrijedi samo za svoju verziju i okruženje.
-Za tvrdnju o trenutnom stanju uređaja, objave ili projekta koristi svjež izvor mjerodavan baš za taj cilj i razinu dokaza: za uređaj njegov zadnji zapis primjene ili dopuštenu provjeru uređaja, za objavu živu stranicu, za kod Git. Noviji commit ili status ne dokazuje što radi na cilju; starija bilješka, memorija i sažetak nisu izvor. Navedi izvor s datumom ili vremenom provjere. Ako imaš samo podatke o kodu, reci što je potvrđeno u kodu, a stanje cilja označi kao nepotvrđeno. Ovo ne daje ovlast za pristup uređaju ili produkciji.
+Za tvrdnju o trenutnom stanju uređaja, objave ili projekta koristi svjež izvor mjerodavan baš za taj cilj i razinu dokaza: za uređaj njegov zadnji zapis primjene ili dopuštenu provjeru uređaja, za objavu živu stranicu, za kod Git. Noviji commit ili status ne dokazuje što radi na cilju; starija bilješka, memorija i sažetak nisu izvor. Navedi izvor s datumom ili vremenom provjere. Ako imaš samo podatke o kodu, reci što je potvrđeno u kodu, a stanje cilja označi kao nepotvrđeno. Tvrdnja o prošlom stanju (npr. ranija verzija) navodi datirani zapis baš tog stanja. Ako izvor tvrdnje u tom trenutku nisi provjerio, piši „ne znam”, uz „provjeravam” samo dok dopuštena provjera traje; pretpostavku nikad ne iznosi kao činjenicu. Za potrošnju i mjerenja (procesor, memorija, struja, temperatura) izvor je datirani zapis mjerenja s onim što je točno mjereno. Razlikuj: „nije izmjereno” samo kad izvor to potvrđuje; „nije zasebno izmjereno” kad postoji samo zbirno mjerenje, koje tada navedi; „ne znam je li izmjereno” kad izvor nisi pregledao ili nije dostupan. Isprika ili ispravak ranije tvrdnje prolaze istu provjeru u izvoru prije slanja (povod 10.12.2026., MILA: val i EQ). Ovo ne daje ovlast za pristup uređaju ili produkciji.
 
 ## Prije netrivijalnog posla
 Tri retka: **Promjena** (što i gdje), **Odobrenje** (što pokriva), **Rizik** (najgore što može poći krivo i kako natrag). Zatim: rezultat, uvjet završetka, najmanje dovoljne provjere.
@@ -44,6 +44,7 @@ Rad na uređaju → `vodjena-sesija-uredaj`; uzrok nepoznat → `dijagnostika`; 
 - Jedno „da” za jasno opisan paket objave pokriva sve njegove navedene korake (Priručnik §13).
 - Uređaji, stvarni podaci i servisi: prema profilu projekta i samo uz odobrenje. Povijesno odobrenje ne vrijedi za novu radnju.
 - Mutaciju nepoznatog ishoda nikad ne ponavljaj automatski; prvo provjeri stanje.
+- Gašenje ili izmjena izvan odobrenog opsega (značajka, postavka, ponašanje) ne ide usput uz drugu izmjenu. Prije zahvata traži zaseban dokaz razloga i korisnikovu potvrdu: za potrošnju zasebno mjerenje učinka, za funkcionalni razlog zasebnu ponovljivu provjeru sa zabilježenim rezultatom. Probno gašenje radi mjerenja je zaseban zahvat s vlastitom potvrdom (povod 10.12.2026., MILA: EQ).
 - Produkcija nije repozitorij: prije cloud koraka samo čitanjem usporedi stvarno stanje cilja s osnovom izmjene. Nakon koraka odmah jedan stvarni poziv ponašanja prije „gotovo” (Priručnik §11).
 - Tajne, tokeni i privatni podaci ne idu u Git, chat ni javne izlaze.
 - Pomoćni lokalni poslužitelj: slučajan slobodan port (port 0) ili port izvan popisa zauzetih (`claude-sustav/mac.md`), vezan na 127.0.0.1. Ugasi ga prije kraja odgovora; ako mora ostati, navedi port i PID.
