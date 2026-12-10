@@ -22,7 +22,7 @@ test('starting another player stops earlier audio without pausing the new player
 
 test('only opted-in players pause offscreen or in a hidden tab and keep their playback position', (t) => {
   const element = (properties = {}) => Object.assign(new EventTarget(), properties)
-  const makePlayer = pauseWhenHidden => {
+  const makePlayer = (pauseWhenHidden) => {
     const video = element({
       currentTime: 12,
       duration: 31,
@@ -113,7 +113,10 @@ test('the enclosure film leaves the final frame clear and replays from the botto
       setAttribute(key, value) { this[key] = value },
     })
     const video = element({
-      ended: false, paused: true, currentTime: 0, duration: 31,
+      ended: false,
+      paused: true,
+      currentTime: 0,
+      duration: 31,
       play() {
         this.ended = false
         this.paused = false

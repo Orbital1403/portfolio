@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import vm from 'node:vm'
 import test from 'node:test'
+import vm from 'node:vm'
 
 const context = vm.createContext({ Intl })
 for (const name of ['fixtures.js', 'energy.js']) {
-  vm.runInContext(await readFile(new URL('../public/demos/praonica/' + name, import.meta.url), 'utf8'), context)
+  vm.runInContext(await readFile(new URL(`../public/demos/praonica/${name}`, import.meta.url), 'utf8'), context)
 }
 const { PraonicaDemoEnergy: energy, PraonicaDemoFixtures: fixtures } = context
 const machines = fixtures.createDevices(1000, 'RUNNING', 'en')
@@ -28,7 +28,7 @@ test('eight fictional machines have independent monthly energy adding up to 188 
 
 test('missing or invalid readings and duplicate machines cannot become a complete zero total', () => {
   const pair = [machines[0], machines[5]]
-  for (const value of [undefined, -1, NaN, '31600']) {
+  for (const value of [undefined, -1, Number.NaN, '31600']) {
     const result = energy.summarize(pair, { 'demo-washer-1': 18400, 'demo-dryer-1': value })
     assert.equal(result.complete, false)
     assert.equal(result.totalWh, null)

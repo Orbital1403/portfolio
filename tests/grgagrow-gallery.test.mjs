@@ -10,7 +10,7 @@ test('grgaGrow places the caption and photograph in separate rows on laptop and 
   const layouts = css.split(scope).slice(1).map(block => block.match(/grid-template:\s*([^;]+)/)?.[1] ?? '')
   assert.equal(layouts.length, 2)
   for (const [index, layout] of layouts.entries()) {
-    const rows = [...layout.matchAll(/"([^"]+)"/g)].map(match => match[1].split(/\s+/))
+    const rows = Array.from(layout.matchAll(/(["'])([^"']+)\1/g), match => match[2].split(/\s+/))
     assert.ok(rows[0].every(cell => cell === 'heading'))
     assert.ok(rows[1].includes('photo'))
     assert.ok(rows.at(-1).every(cell => cell === 'footer'))

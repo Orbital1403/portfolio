@@ -51,13 +51,13 @@ const steps = [
       <svg class="data-wires" aria-hidden="true" focusable="false">
         <defs>
           <clipPath id="data-wire-gaps">
-            <path clip-rule="evenodd" />
+            <path clip-rule="evenodd"></path>
           </clipPath>
         </defs>
         <g clip-path="url(#data-wire-gaps)">
-          <path class="data-wire-track" />
-          <path class="data-wire-signal" pathLength="100" />
-          <path class="data-wire-signal" pathLength="100" />
+          <path class="data-wire-track"></path>
+          <path class="data-wire-signal" pathLength="100"></path>
+          <path class="data-wire-signal" pathLength="100"></path>
         </g>
       </svg>
       <ul class="data-probes" role="list">
@@ -66,8 +66,18 @@ const steps = [
             <li class:list={['data-probe', { 'data-probe-thp': probe.icon === 'probe-thp' }]}>
               <strong>{probe.icon === 'probe-thp' ? 'THP' : 'TH'}</strong>
               <div class="data-metrics">
-                <span><Icon name="droplet" class="metric-icon" /><span>Moisture</span></span>
-                <span><Icon sprite={growIcons} name="temperature" class="metric-icon" /><span>Temperature</span></span>
+                <span>
+                  <>
+                    <Icon name="droplet" class="metric-icon" />
+                    <span>Moisture</span>
+                  </>
+                </span>
+                <span>
+                  <>
+                    <Icon sprite={growIcons} name="temperature" class="metric-icon" />
+                    <span>Temperature</span>
+                  </>
+                </span>
                 {probe.icon === 'probe-thp' && <span class="data-ph">pH</span>}
               </div>
             </li>
@@ -100,7 +110,9 @@ const steps = [
           </div>
         </li>
       </ol>
-      <figcaption class="bench-note">On the bench, the ESP32 read both probes and the cloud acknowledged the uploads.</figcaption>
+      <figcaption class="bench-note">
+        On the bench, the ESP32 read both probes and the cloud acknowledged the uploads.
+      </figcaption>
     </figure>
     <details class="data-details">
       <DisclosureSummary icon="bench-meter">Bench test details</DisclosureSummary>
@@ -115,7 +127,10 @@ const steps = [
         </div>
         <div>
           <dt>Joint diagnostic firmware</dt>
-          <dd>Both probes responded in air on the same RS485 bus. The TH probe used address 03 and the THP probe used address 02, with separate readings for each.</dd>
+          <dd>
+            Both probes responded in air on the same RS485 bus. The TH probe used address 03 and the THP probe used
+            address 02, with separate readings for each.
+          </dd>
         </div>
         <div>
           <dt>RS485 cable</dt>
@@ -135,7 +150,15 @@ const steps = [
         {
           readings.map(({ label, image, alt, values }) => (
             <figure class="reading-card">
-              <img class="probe-sketch" src={image} width="330" height="330" alt={alt} loading="lazy" decoding="async" />
+              <img
+                class="probe-sketch"
+                src={image}
+                width="330"
+                height="330"
+                alt={alt}
+                loading="lazy"
+                decoding="async"
+              />
               <figcaption>
                 <h5>{label}</h5>
                 <dl class="reading-values">
@@ -234,12 +257,12 @@ const steps = [
       const { x, y, width, height } = wires.getBoundingClientRect()
       if (width === 0 || height === 0) return
 
-      const cards = nodes.map(node => node.getBoundingClientRect())
-      const last = cards[cards.length - 1]
+      const cards = nodes.map((node) => node.getBoundingClientRect())
+      const last = cards.at(-1)!
       const center = last.left + last.width / 2 - x
       const end = last.top - y
       const join = probes[0].getBoundingClientRect().bottom - y + 12
-      const branches = probes.map(probe => {
+      const branches = probes.map((probe) => {
         const box = probe.getBoundingClientRect()
         const start = box.left + box.width / 2 - x
         return `M${start},${box.bottom - y} V${join} H${center}`
@@ -253,13 +276,13 @@ const steps = [
       const branchLength = length - (end - join)
       nodes.forEach((node, index) => {
         const distance = branchLength + cards[index].top - y - join
-        node.style.setProperty('--signal-arrival', String(distance / length * 0.85))
+        node.style.setProperty('--signal-arrival', String((distance / length) * 0.85))
       })
 
       // Keep the signal on one timeline while the cards cover the wire.
-      const gaps = cards.slice(0, -1).map(card =>
-        `M${card.left - x},${card.top - y} h${card.width} v${card.height} h${-card.width} Z`,
-      )
+      const gaps = cards
+        .slice(0, -1)
+        .map((card) => `M${card.left - x},${card.top - y} h${card.width} v${card.height} h${-card.width} Z`)
       clip.setAttribute('d', `M0,0 H${width} V${height} H0 Z ${gaps.join(' ')}`)
     }
 
@@ -267,7 +290,7 @@ const steps = [
     draw()
     wireObserver = new ResizeObserver(draw)
     wireObserver.observe(diagram)
-    probes.concat(nodes).forEach(card => wireObserver?.observe(card))
+    probes.concat(nodes).forEach((card) => wireObserver?.observe(card))
   })
 </script>
 
@@ -451,7 +474,7 @@ const steps = [
   }
   .data-wire-track {
     stroke: var(--data-line);
-    stroke-opacity: .65;
+    stroke-opacity: 0.65;
   }
   .data-wire-signal {
     display: none;
@@ -471,9 +494,19 @@ const steps = [
       animation-delay: calc(var(--signal-cycle) * var(--signal-arrival, 0));
     }
     @keyframes data-signal-flow {
-      from { stroke-dashoffset: 6; opacity: 1; }
-      85% { stroke-dashoffset: -100; opacity: 1; }
-      86%, to { stroke-dashoffset: -100; opacity: 0; }
+      from {
+        stroke-dashoffset: 6;
+        opacity: 1;
+      }
+      85% {
+        stroke-dashoffset: -100;
+        opacity: 1;
+      }
+      86%,
+      to {
+        stroke-dashoffset: -100;
+        opacity: 0;
+      }
     }
     @keyframes data-stage-glow {
       0% {
@@ -482,8 +515,12 @@ const steps = [
           0 0 14px color-mix(in srgb, var(--signal-color) 65%, transparent),
           inset 0 0 20px color-mix(in srgb, var(--signal-color) 25%, transparent);
       }
-      15%, to {
-        box-shadow: 0 0 0 1px transparent, 0 0 14px transparent, inset 0 0 20px transparent;
+      15%,
+      to {
+        box-shadow:
+          0 0 0 1px transparent,
+          0 0 14px transparent,
+          inset 0 0 20px transparent;
       }
     }
   }
@@ -560,7 +597,7 @@ const steps = [
   .data-bus::before,
   .data-bus::after {
     position: absolute;
-    content: "";
+    content: '';
     border-color: var(--data-line);
   }
   .data-probe::after {
@@ -633,7 +670,7 @@ const steps = [
     border-right: 1px solid var(--data-line);
     border-bottom: 1px solid var(--data-line);
     transform: rotate(45deg) translateY(-2px);
-    content: "";
+    content: '';
   }
   .data-path-diagram figcaption {
     color: var(--data-line);
