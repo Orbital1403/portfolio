@@ -59,7 +59,7 @@ function render() {
   navigation.hidden = !selectedMachine;
   navigation.querySelector('a').href = './?state='+encodeURIComponent(payload.devices.find(d=>d.id==='demo-dryer-1').state || 'OFFLINE');
   const visibleReadings = selectedMachine ? readings.filter(r=>r.device.id===selectedMachine) : [];
-  const cards = visibleReadings.map((reading, index) => {
+  const cards = visibleReadings.map((reading) => {
     const {device, usable} = reading;
     const card = node('article', 'card tone-' + reading.availability.key + ' ' + reading.modifier);
     const top = node('div', 'card-top');
