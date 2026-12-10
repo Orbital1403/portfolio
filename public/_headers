@@ -1,12 +1,15 @@
 https://gordangrgic.com/*
-  Strict-Transport-Security: max-age=86400
+  Strict-Transport-Security: max-age=31536000
 
 https://www.gordangrgic.com/*
-  Strict-Transport-Security: max-age=86400
+  Strict-Transport-Security: max-age=31536000
 
-/demos/my-garden/*
+/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+/demos/my-garden/*
   Permissions-Policy: geolocation=(self)
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://pckzfrhahcwjlkjuhrvl.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
 

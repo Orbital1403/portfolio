@@ -7,7 +7,7 @@ export const userConfig: Partial<UserConfig> = {
     subtitle: 'Systems testing & integration',
     author: 'Gordan Grgić',
     description:
-      'Portfolio of Gordan Grgić: practical technical experience, computers and electronics, and MILA*, a personal audio streamer in development. Based in Brussels.',
+      'Portfolio of Gordan Grgić: systems testing and integration, built on industrial electronics, quality control and fault analysis, with three hardware/software projects: MILA*, grgaGrow and Our laundry. Based in Brussels.',
     website: 'https://gordangrgic.com/',
 
     // Main navigation.

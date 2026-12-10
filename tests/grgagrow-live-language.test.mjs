@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path'
 import test from 'node:test'
 import { localizeBuild } from '../scripts/localize.mjs'
 
-test('all five public garden links follow the portfolio language', async () => {
+test('all six public garden links follow the portfolio language', async () => {
   const root = await mkdtemp(join(tmpdir(), 'grgagrow-portfolio-languages-'))
   try {
     await mkdir(join(root, 'scripts'))
@@ -13,7 +13,7 @@ test('all five public garden links follow the portfolio language', async () => {
     const pages = [
       ['index.astro', 'index.html', 1],
       ['projects.astro', 'projects/index.html', 1],
-      ['projects/grgagrow.astro', 'projects/grgagrow/index.html', 3],
+      ['projects/grgagrow.astro', 'projects/grgagrow/index.html', 4],
     ]
     const target = '/demos/my-garden/?public=grgagrow'
     for (const [source, page, count] of pages) {

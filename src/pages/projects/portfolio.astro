@@ -10,7 +10,7 @@ const { Content } = await render(post)
 
 <LayoutDefault
   title="Portfolio — Personal Website — Gordan Grgić"
-  description="How I am adapting an Astro theme into my personal portfolio: structure, typography, project presentation and responsive layouts."
+  description="How this bilingual portfolio is built: Astro, English and Croatian pages from one design, galleries, video, automated tests and Cloudflare Pages."
 >
   <header class="page-heading">
     <a class="back-link" href="/projects/">← All projects</a>
@@ -20,9 +20,18 @@ const { Content } = await render(post)
   <ProjectOverview
     id="portfolio"
     items={[
-      { label: 'Today', text: 'Published in English and Croatian, with project notes and practical work.' },
-      { label: 'My role', text: 'Adapting an Astro theme, organising content and refining responsive layouts.' },
-      { label: 'Example', text: 'Shared design, translated content and checks for missing Croatian translations.' },
+      {
+        label: 'Today',
+        text: 'Published on Cloudflare Pages in English and Croatian: 15 pages in each language, with project notes, galleries and videos.',
+      },
+      {
+        label: 'My role',
+        text: 'Deciding the structure and content, defining how each page should behave and checking every change on a preview build before it goes live.',
+      },
+      {
+        label: 'Example',
+        text: 'The build translates every page into Croatian and stops if a single sentence has no translation.',
+      },
       {
         label: 'Next step',
         text: 'Keep project evidence current and check readability, navigation and loading as the site evolves.',
