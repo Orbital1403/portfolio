@@ -255,8 +255,8 @@ import TopicIcon from './TopicIcon.astro'
         <TopicIcon name="web" heading />Your phone is the remote.
       </h2>
       <p>
-        Playback stays on the Raspberry Pi. Your phone or computer controls the same player through a browser on the
-        local network, without a separate mobile app.
+        Playback stays on the player. Your phone or computer controls it through a browser on the local network, without
+        a separate mobile app.
       </p>
       <p>
         The mobile layout keeps the library and playback controls close together. Full-screen Now Playing gives the
@@ -303,13 +303,13 @@ import TopicIcon from './TopicIcon.astro'
       <h2><TopicIcon name="projects" heading />Availability</h2><span class="mila-version">Pi 1.0</span>
     </div>
     <p>
-      Pi 1.0 is stable in my development and listening setup, where I use it every day for local music, radio and
-      streaming.
+      MILA runs every day in my listening setup on a fanless MeLE mini PC with a Topping E70 DAC. Pi 1.0 was the stable
+      version on a Raspberry Pi 5, which failed in December 2026.
     </p>
     <div class="mila-availability-layout">
       <dl class="mila-release-data">
         <div><dt>Current version</dt><dd>Pi 1.0 — private installation</dd></div>
-        <div><dt>Test platform</dt><dd>Raspberry Pi 5 · Raspberry Pi OS · USB DAC</dd></div>
+        <div><dt>Test platform</dt><dd>MeLE mini PC · Debian 13 · USB DAC (earlier Raspberry Pi 5)</dd></div>
         <div><dt>Public download</dt><dd>Not available yet</dd></div>
       </dl><div class="mila-os-list" aria-label="Platform development status">
         <div class="mila-os-card">
@@ -322,15 +322,19 @@ import TopicIcon from './TopicIcon.astro'
             stroke-linejoin="round"
             aria-hidden="true"
             ><rect x="3" y="5" width="26" height="22" rx="3"></rect><path d="m8 12 5 4-5 4m9 0h6"></path></svg
-          ><div><strong>Raspberry Pi / Linux</strong><small>Current development and test platform</small></div>
+          ><div>
+            <strong>Linux · mini PC and Raspberry Pi</strong><small
+              >Mini PC now; Raspberry Pi support kept in the code</small
+            >
+          </div>
         </div>
       </div>
     </div><div class="mila-download-state">
       <span aria-hidden="true">↓</span><div>
-        <strong>Raspberry Pi installer first · image later</strong><p>
-          The next step is an installer tested on a separate Raspberry Pi card. A distribution image comes later.
-          Neither is publicly available yet; a public release will include its version, supported hardware, installation
-          guide, checksum and release notes.
+        <strong>Installer first · image later</strong><p>
+          The next step is an installer tested on a fresh computer. A distribution image comes later. Neither is
+          publicly available yet; a public release will include its version, supported hardware, installation guide,
+          checksum and release notes.
         </p>
       </div>
     </div>
@@ -385,7 +389,7 @@ import TopicIcon from './TopicIcon.astro'
           stroke-linecap="round"
           stroke-linejoin="round"
           aria-hidden="true"><path d="M3 12h6l7-7v22l-7-7H3Zm18-3q9 7 0 14m-1-10q4 3 0 6"></path></svg
-        ><div><strong>Squeezelite → USB DAC</strong><small>Playback on the current Raspberry Pi setup</small></div>
+        ><div><strong>Squeezelite → USB DAC</strong><small>Playback on the current mini PC setup</small></div>
       </div>
     </div>
   </section>
@@ -417,9 +421,10 @@ import TopicIcon from './TopicIcon.astro'
     </div>
     <div id="hardware--foundation" class="mila-platform" data-gallery-scope>
       <h3><TopicIcon name="firmware" heading />Development and test environment</h3><p>
-        I develop the application on a Raspberry Pi 5 with a 10-inch touch display, NVMe storage and a Topping E50 USB
-        DAC. This is my test configuration, not a claim of compatibility with every Pi or DAC. My main hi-fi system uses
-        a separate MeLE mini PC as its streamer; MILA has its own setup for development and testing.
+        Since December 2026 I develop and use the application on a fanless MeLE mini PC with Debian 13, a 10-inch touch
+        display and a Topping E70 USB DAC. Before that it ran on a Raspberry Pi 5 with NVMe storage and a Topping E50;
+        the photos below show that original setup. This is my test configuration, not a claim of compatibility with
+        every computer or DAC.
       </p><p>Photographs of the setup I use to develop and test the application.</p><figure class="project-figure">
         <img
           src="/images/projects/gstreamer/mila-hardware-front-v2-1600.jpg"
