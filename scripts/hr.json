@@ -2155,5 +2155,16 @@
   "35.5%": "35,5 %",
   "47.7%": "47,7 %",
   "34.7% – 43.7%": "34,7 % – 43,7 %",
-  "47.3% – 48.4%": "47,3 % – 48,4 %"
+  "47.3% – 48.4%": "47,3 % – 48,4 %",
+  "MILA runs every day in my listening setup on a fanless MeLE mini PC with a Topping E70 DAC. Pi 1.0 was the stable version on a Raspberry Pi 5, which failed in December 2026.": "MILA svaki dan radi u mom sustavu za slušanje na tihom MeLE mini PC-ju s Topping E70 DAC-om. Pi 1.0 bila je stabilna verzija na Raspberry Piju 5, koji je otkazao u prosincu 2026.",
+  "MeLE mini PC · Debian 13 · USB DAC (earlier Raspberry Pi 5)": "MeLE mini PC · Debian 13 · USB DAC (ranije Raspberry Pi 5)",
+  "Linux · mini PC and Raspberry Pi": "Linux · mini PC i Raspberry Pi",
+  "Mini PC now; Raspberry Pi support kept in the code": "Sada mini PC; podrška za Raspberry Pi ostaje u kodu",
+  "Installer first · image later": "Prvo installer · image poslije",
+  "The next step is an installer tested on a fresh computer. A distribution image comes later. Neither is publicly available yet; a public release will include its version, supported hardware, installation guide, checksum and release notes.": "Sljedeći je korak installer uz provjeru na novom računalu. Distribucijski image dolazi poslije. Ni jedno ni drugo još nije javno dostupno; javno izdanje sadržavat će oznaku verzije, podržani hardver, upute za instalaciju, kontrolni zbroj i bilješke o izdanju.",
+  "Playback stays on the player. Your phone or computer controls it through a browser on the local network, without a separate mobile app.": "Reprodukcija ostaje na playeru. Telefon ili računalo upravljaju njime kroz preglednik na lokalnoj mreži, bez zasebne mobilne aplikacije.",
+  "Playback on the current mini PC setup": "Reprodukcija na trenutačnom mini PC sustavu",
+  "Since December 2026 I develop and use the application on a fanless MeLE mini PC with Debian 13, a 10-inch touch display and a Topping E70 USB DAC. Before that it ran on a Raspberry Pi 5 with NVMe storage and a Topping E50; the photos below show that original setup. This is my test configuration, not a claim of compatibility with every computer or DAC.": "Od prosinca 2026. aplikaciju razvijam i koristim na tihom MeLE mini PC-ju s Debianom 13, 10-inčnim dodirnim zaslonom i Topping E70 USB DAC-om. Prije toga radila je na Raspberry Piju 5 s NVMe pohranom i Topping E50; fotografije ispod prikazuju taj prvotni sustav. Ovo je moja testna konfiguracija, a ne tvrdnja o kompatibilnosti sa svakim računalom ili DAC-om.",
+  "An audio application for your local music, internet radio and streaming. Started on Raspberry Pi, now running on a mini PC, controlled by touch or from your browser.": "Audio aplikacija za lokalnu glazbu, internetski radio i streaming. Nastala na Raspberry Piju, sada radi na mini PC-ju, a upravlja se dodirom ili iz preglednika.",
+  "I define the expected behaviour, reproduce faults and test installed versions on the device. MILA now plays music in my listening setup every day on a mini PC, and I keep learning as it grows.": "Definiram očekivano ponašanje, reproduciram kvarove i provjeravam instalirane verzije na uređaju. MILA sada svaki dan pušta glazbu u mom sustavu za slušanje na mini PC-ju i dalje učim kako raste."
 }
