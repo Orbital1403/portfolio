@@ -69,7 +69,7 @@ steps:
   - title: Final Look
     caption: "The completed garden in daylight and after dark."
     images:
-      - src: /images/hobbies/garden-makeover/final-look/final-garden-day-v2.jpeg
+      - src: /images/hobbies/garden-makeover/final-look/cover-page-v2.jpeg
         alt: "The finished garden in daylight: lawn, gravel edging and the grey patio"
       - src: /images/hobbies/garden-makeover/final-look/final-garden-night-v2.jpg
         alt: "The finished garden at night with warm lights along the wall"
