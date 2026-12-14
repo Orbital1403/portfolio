@@ -22,7 +22,8 @@
     "prepare": "simple-git-hooks",
     "build:cloudflare": "node scripts/prepare-cloudflare.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "check:praonica-demo": "node scripts/check-praonica-demo.mjs"
+    "check:praonica-demo": "node scripts/check-praonica-demo.mjs",
+    "check:grgagrow-demo": "node scripts/check-grgagrow-demo.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.10",
