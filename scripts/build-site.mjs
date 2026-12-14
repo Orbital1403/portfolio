@@ -10,6 +10,17 @@ const textFile = /\.(?:html|css|js|xml|txt)$/
 /** Build the single Cloudflare publication directly from source. */
 export function buildSite() {
   const output = 'cloudflare-dist'
+  // Embedded demos must match their provenance records (demo-source.json). Cloudflare
+  // builds main without waiting for GitHub Actions, so a package that does not match
+  // (for example after two parallel merges) stops the publication here and the
+  // previous deployment stays live.
+  const demos = spawnSync(process.execPath, ['--test', 'tests/grgagrow-demo-source.test.mjs', 'tests/laundry-demo-source.test.mjs'], {
+    stdio: 'inherit',
+  })
+  if (demos.status !== 0) {
+    console.error('Embedded demo does not match its demo-source.json; re-package it from its source repository.')
+    process.exit(demos.status ?? 1)
+  }
   const result = spawnSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['run', 'build'], {
     stdio: 'inherit',
   })
