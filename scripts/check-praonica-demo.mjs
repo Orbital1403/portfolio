@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 // Compares the portfolio's Praonica demo with a local Praonica checkout.
 // Usage: npm run check:praonica-demo -- ../praonica
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
@@ -12,6 +12,10 @@ const demo = fileURLToPath(new URL('../public/demos/praonica/', import.meta.url)
 const manifest = JSON.parse(readFileSync(join(demo, 'demo-source.json'), 'utf8'))
 const sha256 = path => createHash('sha256').update(readFileSync(path)).digest('hex')
 const problems = []
+if (!existsSync(join(praonica, manifest.protocol.file))) {
+  console.error(`✗ ${praonica} is not a Praonica checkout (no ${manifest.protocol.file}).`)
+  process.exit(1)
+}
 
 const shared = sha256(join(praonica, manifest.protocol.file))
 if (sha256(join(praonica, 'praonica/web/reservation-core.js')) !== shared)
