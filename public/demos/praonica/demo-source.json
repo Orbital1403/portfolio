@@ -1,0 +1,22 @@
+{
+  "source": "Orbital1403/praonica",
+  "source_commit": "b15ed277742960b2e080ed2e19762b5f3f4e2845",
+  "source_dirty": false,
+  "generator": "export_praonica_demo.py",
+  "protocol": {
+    "file": "supabase/functions/_shared/reservation-core.js",
+    "sha256": "11b94ec9bcc48d5ba2026bb191b24f9710c20bd516d76ce4aac0a1acdbce1583"
+  },
+  "files": {
+    "app-hr.js": "b4997136f677b4e11ee1b3fcb0e9f28dd36cb2052f2c2a95ac68356b39fcbd81",
+    "app.js": "4f405a680327b723f8010113634c9d32ad36f4050db25853d74aed46f2f86dd3",
+    "hr/index.html": "50c90ca08a5967bd65cda42d74304279f0fd25987da5918bbfbf82e3a7843f73",
+    "index.html": "4ee45969b880fb585252abfa33a31141345c684972837259ebd5ef22e053dbdb",
+    "navigation.css": "63446ed084ff85a73ad0f0e70688bb219ec82bd5892defc5e23274977708f62b",
+    "navigation.js": "66be4167f744318ed5dbecd4194ee7782733595bccf345d85e98d05c1cbbb3d6",
+    "reservation-core.js": "11b94ec9bcc48d5ba2026bb191b24f9710c20bd516d76ce4aac0a1acdbce1583",
+    "reservations.css": "647e096824a2c3809f39c9e3b1c48aa5319c4653019131cc8b71ee3f4f88316f",
+    "reservations.js": "0a704b15b00df445f1a9061fc6cc28481e7efd3f6d360b4b343818e9d35c4bc4",
+    "style.css": "5134b4342084abfd28a7023aae9c3aee00462d9127ce4c7b5365e00a0ca93e5f"
+  }
+}

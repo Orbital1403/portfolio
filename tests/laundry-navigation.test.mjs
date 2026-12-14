@@ -28,9 +28,16 @@ test('fictional confirmed pickup only works in the explicitly permitted demo con
   assert.equal(classify(sample, { fresh: true, simulatedPickup: true, language: 'en' }).label, 'Available')
 })
 
-vm.runInContext(readFileSync(new URL('../public/demos/praonica/fixtures.js', import.meta.url), 'utf8'), context)
-test('public demo offers all four states without declaring every finished cycle available', () => {
-  const devices = context.PraonicaDemoFixtures.createDevices(1000, 'END_OF_CYCLE', 'en')
-  const states = devices.map(d => classify(d, { fresh: d.usable, simulatedPickup: true }).key)
-  assert.deepEqual(Array.from(states), ['busy', 'waiting', 'busy', 'available', 'unknown', 'waiting', 'available', 'busy'])
+// The exported demo embeds the Praonica fixtures as the first line of app.js.
+const demoApp = readFileSync(new URL('../public/demos/praonica/app.js', import.meta.url), 'utf8')
+const fixtures = JSON.parse(demoApp.slice(demoApp.indexOf('=') + 1, demoApp.indexOf(';\n')))
+test('public demo has four dryer scenarios and never shows a finished cycle as available', () => {
+  assert.deepEqual(Object.keys(fixtures).sort(), ['END_OF_CYCLE', 'OFFLINE', 'PAUSED', 'RUNNING'])
+  for (const scenario of Object.values(fixtures)) {
+    assert.equal(scenario.mode, 'demo')
+    assert.ok(scenario.devices.every(device => device.simulated), 'only simulated machines')
+    const finished = scenario.devices.filter(device => device.state === 'END_OF_CYCLE')
+    assert.ok(finished.length > 0)
+    for (const device of finished) assert.notEqual(classify(device, { fresh: device.usable, simulatedPickup: true }).key, 'available')
+  }
 })

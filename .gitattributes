@@ -1,0 +1,2 @@
+# Generated demos are compared by hash; keep their bytes as exported on every OS.
+public/demos/** -text
