@@ -14,13 +14,21 @@ const sha256 = path => createHash('sha256').update(readFileSync(path)).digest('h
 const problems = []
 
 const shared = sha256(join(praonica, manifest.protocol.file))
+if (sha256(join(praonica, 'praonica/web/reservation-core.js')) !== shared)
+  problems.push('praonica/web/reservation-core.js differs from the shared protocol in the Praonica checkout')
 if (shared !== manifest.protocol.sha256)
   problems.push(`${manifest.protocol.file} in ${praonica} differs from the protocol the demo was exported with`)
 if (sha256(join(demo, 'reservation-core.js')) !== shared)
   problems.push('public/demos/praonica/reservation-core.js differs from the Praonica shared protocol')
 
-const head = execFileSync('git', ['-C', praonica, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
-if (head !== manifest.source_commit)
+let head = null
+try {
+  head = execFileSync('git', ['-C', praonica, 'rev-parse', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+}
+catch {
+  problems.push(`${praonica} is not a Praonica Git checkout`)
+}
+if (head && head !== manifest.source_commit)
   console.log(`Note: demo was exported from ${manifest.source_commit.slice(0, 7)}, Praonica checkout is at ${head.slice(0, 7)}.`)
 
 if (problems.length) {

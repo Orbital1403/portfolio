@@ -14,8 +14,8 @@ Starija povijest je u Git povijesti i PR-ovima.
 
 ## Ugrađeni demoi
 
-- `public/demos/praonica/` se ne uređuje ručno. Izvozi se iz repozitorija Praonica: `python3 export_praonica_demo.py <portfolio>/public/demos/praonica` iz čiste radne kopije. Izvoznik odbija izvoz ako se pregledna kopija protokola rezervacija razlikuje od `supabase/functions/_shared/reservation-core.js`.
-- `demo-source.json` bilježi izvorni commit Praonice, hash zajedničkog protokola i hash svake datoteke. Test `tests/laundry-demo-source.test.mjs` u CI-ju pada na ručnu izmjenu ili djelomičan izvoz; `npm run check:praonica-demo -- ../praonica` uspoređuje protokol s lokalnom Praonicom.
+- `public/demos/praonica/` se ne uređuje ručno. Izvozi se iz repozitorija Praonica: `python3 export_praonica_demo.py <portfolio>/public/demos/praonica` iz čiste radne kopije; izvoznik odbija mapu sa zaostalim datotekama koje sam ne proizvodi. Izvoznik odbija izvoz ako se pregledna kopija protokola rezervacija razlikuje od `supabase/functions/_shared/reservation-core.js`.
+- `demo-source.json` bilježi izvorni commit Praonice, hash zajedničkog protokola i hash svake datoteke. Test `tests/laundry-demo-source.test.mjs` u CI-ju pada na ručnu izmjenu ili djelomičan izvoz; CI portfolija ne vidi privatni repozitorij Praonice, pa kasniju promjenu protokola u Praonici otkriva tek `npm run check:praonica-demo -- ../praonica` (pokrenuti prije svakog novog izvoza ili objave portfolija).
 
 ## Otvoreno
 
