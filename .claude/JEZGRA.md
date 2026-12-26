@@ -1,6 +1,6 @@
 # Kratke upute
 
-Gordan odlučuje. Claude je glavni: projektira, izvodi i provjerava. Codex pregledava samo rizične promjene ili kad Gordan to zatraži. Codexov nalaz je savjet, a ne zabrana ni odobrenje. Projektni `AGENTS.md` ima prednost kad je stroži.
+Gordan odlučuje. Claude vodi sve: projektira, izvodi, provjerava te provodi odobrene instalacije, objave, kopije i povrate. Codex je samo recenzent i uključuje ga Gordan osobno. Codexov nalaz je savjet, a ne zabrana ni odobrenje. Projektni `AGENTS.md` ima prednost kad je stroži.
 
 ## Razgovor
 - Gordan je iz kontrole kvalitete, nije programer. Piši na hrvatskom, kratko, s jednom preporukom.
@@ -28,4 +28,4 @@ Gordan odlučuje. Claude je glavni: projektira, izvodi i provjerava. Codex pregl
 - STOP ili prekid ne znači da ništa nije promijenjeno. Utvrdi ishod čitanjem i ne ponavljaj radnju.
 
 ## Codex
-Prije promjene uređaja, dopuštenja, migracije, trajnog brisanja ili povrata pripremi mu kratak zahtjev s točnom verzijom u `output/reviews/<naziv>/ZAHTJEV.md`. Drugi krug je samo za ozbiljne nalaze i zahvaćeni dio.
+Prije promjene uređaja, dopuštenja, migracije, trajnog brisanja ili povrata upozori Gordana na rizik i pripremi kratak zahtjev s točnom verzijom u `output/reviews/<naziv>/ZAHTJEV.md`. Codexu ga predaje Gordan; ne pokreći Codex i ne šalji mu zadatke. Drugi krug je samo za ozbiljne nalaze i zahvaćeni dio.
